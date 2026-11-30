@@ -7,35 +7,15 @@
 
 <meta
     name="viewport"
-    content="
-        width=device-width,
-        initial-scale=1.0,
-        maximum-scale=1.0,
-        user-scalable=no
-    "
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
 >
 
-<title>Couple Pop</title>
-
-
-<!-- =====================================================
-     GOOGLE FONT
-===================================================== -->
+<title>Couple Pop 💛</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 
 <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin
->
-
-<link
-    href="
-    https://fonts.googleapis.com/css2?
-    family=Baloo+2:wght@500;600;700;800&
-    family=DM+Sans:wght@400;500;600;700
-    "
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
 >
 
@@ -52,35 +32,30 @@
 
     --cream: #fffdf8;
 
-    --yellow: #ffd95a;
+    --yellow: #ffe067;
 
-    --yellow-light: #ffe98d;
+    --yellow-light: #fff1a9;
 
-    --orange: #ffad4f;
+    --orange: #ffae50;
 
-    --orange-dark: #ed8732;
+    --orange-dark: #e98732;
 
-    --pink: #ffafd8;
+    --pink: #ffb5d9;
 
-    --pink-dark: #e67eb4;
+    --pink-dark: #e985b7;
 
-    --blue: #acd8ff;
+    --blue: #b5dcff;
 
-    --blue-dark: #76b2e8;
+    --mint: #a9e6dc;
 
-    --mint: #9bdfd5;
-
-    --mint-dark: #4da99e;
-
-    --purple: #c9b7f4;
+    --purple: #cdbcf5;
 
     --muted: #777889;
 
     --white: #ffffff;
 
     --shadow:
-        0 18px 40px
-        rgba(75,48,20,.13);
+        0 14px 35px rgba(50,35,20,.12);
 
 }
 
@@ -91,14 +66,13 @@
 
 * {
 
+    box-sizing: border-box;
+
     margin: 0;
 
     padding: 0;
 
-    box-sizing: border-box;
-
-    -webkit-tap-highlight-color:
-        transparent;
+    -webkit-tap-highlight-color: transparent;
 
 }
 
@@ -127,10 +101,23 @@ body {
     background:
         linear-gradient(
             145deg,
-            #ffe56f 0%,
-            #ffc257 45%,
-            #ff984b 100%
+            #ffe66e,
+            #ffc35a,
+            #ff9d4d
         );
+
+}
+
+
+button {
+
+    font-family: inherit;
+
+    border: none;
+
+    outline: none;
+
+    cursor: pointer;
 
 }
 
@@ -143,15 +130,15 @@ body {
 
     width: 100%;
 
-    height: 100vh;
+    height: 100dvh;
 
     display:
         flex;
 
-    justify-content:
+    align-items:
         center;
 
-    align-items:
+    justify-content:
         center;
 
 }
@@ -162,9 +149,11 @@ body {
     position:
         relative;
 
-    width: 100%;
+    width:
+        100%;
 
-    height: 100%;
+    height:
+        100dvh;
 
     max-width:
         430px;
@@ -186,11 +175,11 @@ body {
             min(900px, 94vh);
 
         border-radius:
-            40px;
+            38px;
 
         box-shadow:
             0 30px 80px
-            rgba(50,30,10,.22);
+            rgba(40,25,10,.25);
 
     }
 
@@ -209,30 +198,21 @@ body {
     inset:
         0;
 
-    overflow:
-        hidden;
-
     opacity:
         0;
 
     visibility:
         hidden;
 
+    pointer-events:
+        none;
+
     transform:
-        translateX(25px);
+        translateX(24px);
 
     transition:
         opacity .3s ease,
-        transform .4s
-        cubic-bezier(
-            .22,
-            .8,
-            .22,
-            1
-        );
-
-    pointer-events:
-        none;
+        transform .35s ease;
 
 }
 
@@ -245,11 +225,11 @@ body {
     visibility:
         visible;
 
-    transform:
-        translateX(0);
-
     pointer-events:
         auto;
+
+    transform:
+        translateX(0);
 
 }
 
@@ -258,35 +238,13 @@ body {
    BUTTON
 ========================================================= */
 
-button {
-
-    font-family:
-        inherit;
-
-    cursor:
-        pointer;
-
-}
-
-
-button:active {
-
-    transform:
-        scale(.96);
-
-}
-
-
 .btn {
 
     width:
         100%;
 
     height:
-        58px;
-
-    border:
-        none;
+        56px;
 
     border-radius:
         18px;
@@ -296,187 +254,73 @@ button:active {
         sans-serif;
 
     font-size:
-        19px;
+        18px;
 
     font-weight:
         800;
 
     transition:
-        .15s ease;
+        transform .12s ease,
+        box-shadow .12s ease;
+
+}
+
+
+.btn:active {
+
+    transform:
+        translateY(3px) scale(.98);
 
 }
 
 
 .btn-primary {
 
-    background:
-        var(--ink);
-
     color:
         white;
 
-    box-shadow:
-        0 6px 0
-        #080917;
-
-}
-
-
-.btn-orange {
-
     background:
-        var(--orange);
-
-    color:
         var(--ink);
 
     box-shadow:
-        0 6px 0
-        var(--orange-dark);
+        0 5px 0 #080917;
 
 }
 
 
 .btn-mint {
 
-    background:
-        var(--mint-dark);
-
     color:
         white;
 
-    box-shadow:
-        0 6px 0
-        #37857d;
-
-}
-
-
-.btn:disabled {
-
-    opacity:
-        .45;
-
-    box-shadow:
-        none;
-
-    transform:
-        none;
-
-}
-
-
-/* =========================================================
-   TOP BAR
-========================================================= */
-
-.topbar {
-
-    height:
-        72px;
-
-    padding:
-        13px 18px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        space-between;
-
-    position:
-        relative;
-
-    z-index:
-        20;
-
-}
-
-
-.icon-btn {
-
-    width:
-        45px;
-
-    height:
-        45px;
-
-    border:
-        none;
-
-    border-radius:
-        50%;
-
     background:
-        rgba(
-            255,
-            255,
-            255,
-            .9
-        );
+        #4da69d;
+
+    box-shadow:
+        0 5px 0 #39857e;
+
+}
+
+
+.btn-orange {
 
     color:
         var(--ink);
 
-    font-size:
-        25px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    justify-content:
-        center;
+    background:
+        var(--orange);
 
     box-shadow:
-        0 5px 15px
-        rgba(40,30,20,.08);
-
-}
-
-
-.pill {
-
-    min-height:
-        40px;
-
-    padding:
-        0 14px;
-
-    border-radius:
-        100px;
-
-    display:
-        flex;
-
-    align-items:
-        center;
-
-    gap:
-        7px;
-
-    font-size:
-        12px;
-
-    font-weight:
-        700;
+        0 5px 0 var(--orange-dark);
 
 }
 
 
 /* =========================================================
-   WELCOME / PAGE PERTAMA
+   WELCOME
 ========================================================= */
 
 #welcome {
-
-    background:
-        var(--cream);
 
     display:
         flex;
@@ -487,13 +331,11 @@ button:active {
     justify-content:
         center;
 
+    background:
+        var(--cream);
+
 }
 
-
-/*
-   CARD PAGE PERTAMA
-   Dibuat konsisten dengan halaman lain
-*/
 
 .welcome-content {
 
@@ -501,22 +343,19 @@ button:active {
         relative;
 
     width:
-        calc(100% - 32px);
+        calc(100% - 30px);
 
     max-width:
         390px;
 
     height:
-        calc(100% - 32px);
+        calc(100% - 30px);
 
     max-height:
         700px;
 
-    margin:
-        16px;
-
     padding:
-        34px 24px 28px;
+        30px 22px 25px;
 
     display:
         flex;
@@ -524,17 +363,17 @@ button:active {
     flex-direction:
         column;
 
-    justify-content:
+    align-items:
         center;
 
-    align-items:
+    justify-content:
         center;
 
     text-align:
         center;
 
     background:
-        #ffffff;
+        white;
 
     border-radius:
         30px;
@@ -547,8 +386,6 @@ button:active {
 
 }
 
-
-/* dekorasi lingkaran kuning */
 
 .welcome-content::before {
 
@@ -564,27 +401,20 @@ button:active {
     height:
         210px;
 
-    right:
-        -90px;
-
     top:
-        -95px;
+        -100px;
+
+    right:
+        -80px;
 
     border-radius:
         50%;
 
     background:
-        rgba(
-            255,
-            217,
-            90,
-            .25
-        );
+        rgba(255,224,103,.28);
 
 }
 
-
-/* dekorasi orange */
 
 .welcome-content::after {
 
@@ -600,29 +430,20 @@ button:active {
     height:
         170px;
 
-    left:
-        -75px;
-
     bottom:
         -80px;
+
+    left:
+        -70px;
 
     border-radius:
         50%;
 
     background:
-        rgba(
-            255,
-            173,
-            79,
-            .16
-        );
+        rgba(255,174,80,.15);
 
 }
 
-
-/* =========================================================
-   WELCOME ICON
-========================================================= */
 
 .welcome-logo {
 
@@ -639,7 +460,7 @@ button:active {
         86px;
 
     padding:
-        11px;
+        10px;
 
     display:
         flex;
@@ -653,32 +474,24 @@ button:active {
     background:
         linear-gradient(
             145deg,
-            #fff4bd,
+            #fff4bc,
             #ffe28a
         );
 
     border:
-        4px solid
-        #ffffff;
+        4px solid white;
 
     border-radius:
         26px;
 
     box-shadow:
-        0 10px 25px
-        rgba(
-            255,
-            173,
-            79,
-            .22
-        );
+        0 10px 25px rgba(255,174,80,.22);
 
     margin-bottom:
-        20px;
+        18px;
 
     animation:
-        floating 3s ease-in-out
-        infinite;
+        floatIcon 3s ease-in-out infinite;
 
 }
 
@@ -694,17 +507,10 @@ button:active {
     object-fit:
         contain;
 
-    display:
-        block;
-
 }
 
 
-/* =========================================================
-   FLOATING ICON
-========================================================= */
-
-@keyframes floating {
+@keyframes floatIcon {
 
     0%,
     100% {
@@ -718,17 +524,13 @@ button:active {
     50% {
 
         transform:
-            translateY(-7px)
+            translateY(-6px)
             rotate(2deg);
 
     }
 
 }
 
-
-/* =========================================================
-   WELCOME TITLE
-========================================================= */
 
 .welcome-content h1 {
 
@@ -743,11 +545,7 @@ button:active {
         sans-serif;
 
     font-size:
-        clamp(
-            45px,
-            13vw,
-            58px
-        );
+        clamp(45px, 13vw, 58px);
 
     line-height:
         .84;
@@ -769,10 +567,6 @@ button:active {
 }
 
 
-/* =========================================================
-   WELCOME DESCRIPTION
-========================================================= */
-
 .welcome-content p {
 
     position:
@@ -785,7 +579,7 @@ button:active {
         285px;
 
     margin:
-        19px auto 25px;
+        18px auto 24px;
 
     font-size:
         13px;
@@ -799,10 +593,6 @@ button:active {
 }
 
 
-/* =========================================================
-   WELCOME BUTTON
-========================================================= */
-
 .welcome-content .btn {
 
     position:
@@ -811,17 +601,96 @@ button:active {
     z-index:
         2;
 
-    width:
-        100%;
-
     max-width:
         300px;
 
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.topbar {
+
     height:
-        56px;
+        68px;
+
+    padding:
+        11px 17px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+}
+
+
+.icon-btn {
+
+    width:
+        44px;
+
+    height:
+        44px;
 
     border-radius:
-        18px;
+        50%;
+
+    background:
+        white;
+
+    color:
+        var(--ink);
+
+    font-size:
+        26px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    box-shadow:
+        0 5px 15px rgba(40,30,20,.08);
+
+}
+
+
+.pill {
+
+    min-height:
+        38px;
+
+    padding:
+        0 13px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+
+    border-radius:
+        100px;
+
+    font-size:
+        11px;
+
+    font-weight:
+        700;
 
 }
 
@@ -841,7 +710,7 @@ button:active {
 .home-body {
 
     height:
-        calc(100% - 72px);
+        calc(100% - 68px);
 
     display:
         flex;
@@ -849,13 +718,19 @@ button:active {
     flex-direction:
         column;
 
+    min-height:
+        0;
+
 }
 
 
 .home-heading {
 
+    flex:
+        0 0 auto;
+
     padding:
-        13px 23px 0;
+        8px 22px 0;
 
 }
 
@@ -865,20 +740,23 @@ button:active {
     display:
         inline-flex;
 
+    align-items:
+        center;
+
     padding:
-        7px 11px;
+        6px 10px;
 
     border-radius:
         100px;
 
     background:
-        #fff0c5;
+        #fff0c8;
 
     color:
-        #b36b20;
+        #a96720;
 
     font-size:
-        10px;
+        9px;
 
     font-weight:
         800;
@@ -892,14 +770,14 @@ button:active {
 .home-heading h1 {
 
     margin-top:
-        11px;
+        10px;
 
     font-family:
         "Baloo 2",
         sans-serif;
 
     font-size:
-        40px;
+        39px;
 
     line-height:
         .88;
@@ -913,13 +791,13 @@ button:active {
 .home-heading p {
 
     margin-top:
-        10px;
+        9px;
 
     color:
         var(--muted);
 
     font-size:
-        13px;
+        12px;
 
 }
 
@@ -931,7 +809,7 @@ button:active {
 .game-area {
 
     flex:
-        1;
+        1 1 auto;
 
     min-height:
         0;
@@ -949,28 +827,52 @@ button:active {
 
 
 /* =========================================================
-   CAROUSEL
+   GAME CAROUSEL
 ========================================================= */
 
 .game-carousel {
 
+    width:
+        100%;
+
     display:
         flex;
 
+    align-items:
+        center;
+
     gap:
-        13px;
+        14px;
 
     overflow-x:
         auto;
 
-    scroll-snap-type:
-        x mandatory;
+    overflow-y:
+        hidden;
+
+    padding:
+        20px 28px 20px;
 
     scrollbar-width:
         none;
 
-    padding:
-        18px 25px 15px;
+    -ms-overflow-style:
+        none;
+
+    scroll-snap-type:
+        x mandatory;
+
+    scroll-behavior:
+        smooth;
+
+    overscroll-behavior-x:
+        contain;
+
+    -webkit-overflow-scrolling:
+        touch;
+
+    touch-action:
+        pan-x;
 
 }
 
@@ -993,23 +895,25 @@ button:active {
         relative;
 
     flex:
-        0 0
-        min(
-            76vw,
-            300px
-        );
+        0 0 76vw;
+
+    width:
+        76vw;
+
+    max-width:
+        305px;
 
     height:
-        min(
-            335px,
-            48vh
-        );
-
-    min-height:
         300px;
 
+    max-height:
+        42vh;
+
+    min-height:
+        270px;
+
     border-radius:
-        29px;
+        28px;
 
     overflow:
         hidden;
@@ -1023,6 +927,12 @@ button:active {
     transition:
         transform .25s ease,
         opacity .25s ease;
+
+    user-select:
+        none;
+
+    -webkit-user-select:
+        none;
 
 }
 
@@ -1059,10 +969,6 @@ button:active {
 }
 
 
-/* =========================================================
-   CARD DECOR
-========================================================= */
-
 .game-card::before {
 
     content:
@@ -1072,27 +978,22 @@ button:active {
         absolute;
 
     width:
-        180px;
+        190px;
 
     height:
-        180px;
+        190px;
+
+    right:
+        -80px;
+
+    top:
+        -80px;
 
     border-radius:
         50%;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            .15
-        );
-
-    right:
-        -65px;
-
-    top:
-        -65px;
+        rgba(255,255,255,.18);
 
 }
 
@@ -1106,27 +1007,22 @@ button:active {
         absolute;
 
     width:
-        125px;
+        140px;
 
     height:
-        125px;
+        140px;
+
+    left:
+        -65px;
+
+    bottom:
+        -60px;
 
     border-radius:
         50%;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            .12
-        );
-
-    left:
-        -55px;
-
-    bottom:
-        -50px;
+        rgba(255,255,255,.13);
 
 }
 
@@ -1139,11 +1035,14 @@ button:active {
     z-index:
         3;
 
+    width:
+        100%;
+
     height:
         100%;
 
     padding:
-        19px;
+        18px;
 
 }
 
@@ -1160,12 +1059,7 @@ button:active {
         100px;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            .82
-        );
+        rgba(255,255,255,.82);
 
     font-size:
         9px;
@@ -1179,20 +1073,17 @@ button:active {
 .game-card h2 {
 
     margin-top:
-        12px;
+        11px;
 
     font-family:
         "Baloo 2",
         sans-serif;
 
     font-size:
-        33px;
+        32px;
 
     line-height:
         .88;
-
-    letter-spacing:
-        -.6px;
 
 }
 
@@ -1206,24 +1097,19 @@ button:active {
         9px;
 
     font-size:
-        12px;
+        11px;
 
     line-height:
-        1.4;
+        1.45;
 
     color:
-        rgba(
-            24,
-            25,
-            45,
-            .68
-        );
+        rgba(24,25,45,.67);
 
 }
 
 
 /* =========================================================
-   MASCOT
+   SIMPLE MASCOT
 ========================================================= */
 
 .mascot {
@@ -1231,17 +1117,17 @@ button:active {
     position:
         absolute;
 
-    width:
-        140px;
-
-    height:
-        140px;
-
     right:
-        5px;
+        0;
 
     bottom:
-        2px;
+        0;
+
+    width:
+        150px;
+
+    height:
+        150px;
 
 }
 
@@ -1252,23 +1138,22 @@ button:active {
         absolute;
 
     width:
-        102px;
+        105px;
 
     height:
         82px;
 
     left:
-        20px;
+        22px;
 
     bottom:
         0;
 
     border:
-        4px solid
-        var(--ink);
+        4px solid var(--ink);
 
     border-radius:
-        55px 55px 32px 32px;
+        55px 55px 30px 30px;
 
     background:
         white;
@@ -1282,26 +1167,25 @@ button:active {
         absolute;
 
     width:
-        77px;
+        78px;
 
     height:
         68px;
 
     left:
-        32px;
+        35px;
 
     top:
-        20px;
+        24px;
 
     border:
-        4px solid
-        var(--ink);
+        4px solid var(--ink);
 
     border-radius:
         50%;
 
     background:
-        #f6d5c5;
+        #f7d6c7;
 
     z-index:
         2;
@@ -1315,19 +1199,19 @@ button:active {
         absolute;
 
     width:
-        89px;
+        90px;
 
     height:
-        49px;
+        48px;
 
     left:
-        26px;
+        29px;
 
     top:
-        10px;
+        14px;
 
     background:
-        #59366d;
+        #5a3b70;
 
     border-radius:
         50px 50px 25px 25px;
@@ -1350,13 +1234,13 @@ button:active {
         8px;
 
     top:
-        47px;
-
-    border-radius:
-        50%;
+        51px;
 
     background:
         var(--ink);
+
+    border-radius:
+        50%;
 
     z-index:
         6;
@@ -1367,7 +1251,7 @@ button:active {
 .mascot-eye.one {
 
     left:
-        51px;
+        54px;
 
 }
 
@@ -1375,7 +1259,7 @@ button:active {
 .mascot-eye.two {
 
     left:
-        81px;
+        84px;
 
 }
 
@@ -1392,14 +1276,13 @@ button:active {
         7px;
 
     left:
-        61px;
+        64px;
 
     top:
-        61px;
+        65px;
 
     border-bottom:
-        3px solid
-        var(--ink);
+        3px solid var(--ink);
 
     border-radius:
         0 0 20px 20px;
@@ -1411,13 +1294,19 @@ button:active {
 
 
 /* =========================================================
-   CAROUSEL DOT
+   CAROUSEL INDICATOR
 ========================================================= */
 
 .carousel-footer {
 
+    height:
+        16px;
+
     display:
         flex;
+
+    align-items:
+        center;
 
     justify-content:
         center;
@@ -1437,10 +1326,10 @@ button:active {
         6px;
 
     border-radius:
-        50%;
+        100px;
 
     background:
-        #dedede;
+        #ddd;
 
     transition:
         .25s;
@@ -1452,9 +1341,6 @@ button:active {
 
     width:
         19px;
-
-    border-radius:
-        100px;
 
     background:
         var(--ink);
@@ -1468,8 +1354,12 @@ button:active {
 
 .home-cta {
 
+    flex:
+        0 0 auto;
+
     padding:
-        12px 20px 21px;
+        12px 20px
+        calc(18px + env(safe-area-inset-bottom));
 
 }
 
@@ -1477,7 +1367,7 @@ button:active {
 .home-cta .btn {
 
     height:
-        57px;
+        55px;
 
 }
 
@@ -1492,8 +1382,8 @@ button:active {
         linear-gradient(
             145deg,
             #ffe46b,
-            #ffbd55 55%,
-            #ff9c4e
+            #ffbd56 55%,
+            #ff9b4d
         );
 
 }
@@ -1502,10 +1392,10 @@ button:active {
 .quiz-top {
 
     height:
-        70px;
+        68px;
 
     padding:
-        12px 18px;
+        11px 17px;
 
     display:
         flex;
@@ -1522,30 +1412,21 @@ button:active {
 .question-count {
 
     font-size:
-        11px;
+        10px;
 
     font-weight:
         800;
 
     color:
-        rgba(
-            24,
-            25,
-            45,
-            .58
-        );
+        rgba(24,25,45,.55);
 
 }
 
 
-/* =========================================================
-   PROGRESS
-========================================================= */
-
 .quiz-progress {
 
     padding:
-        0 22px;
+        0 21px;
 
 }
 
@@ -1555,16 +1436,11 @@ button:active {
     height:
         7px;
 
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            .55
-        );
-
     border-radius:
         100px;
+
+    background:
+        rgba(255,255,255,.5);
 
     overflow:
         hidden;
@@ -1574,48 +1450,28 @@ button:active {
 
 .progress-fill {
 
-    height:
-        100%;
-
     width:
         33%;
 
-    border-radius:
-        inherit;
+    height:
+        100%;
 
     background:
         var(--ink);
 
+    border-radius:
+        inherit;
+
     transition:
-        width .4s ease;
+        width .35s ease;
 
 }
 
-
-/* =========================================================
-   QUESTION
-========================================================= */
 
 .question-area {
 
     padding:
-        29px 22px 14px;
-
-}
-
-
-.question-area .eyebrow {
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            .65
-        );
-
-    color:
-        #9a5a1c;
+        24px 21px 12px;
 
 }
 
@@ -1623,23 +1479,20 @@ button:active {
 .question-area h1 {
 
     margin-top:
-        12px;
+        11px;
+
+    max-width:
+        365px;
 
     font-family:
         "Baloo 2",
         sans-serif;
 
     font-size:
-        39px;
+        37px;
 
     line-height:
         .9;
-
-    letter-spacing:
-        -.7px;
-
-    max-width:
-        355px;
 
 }
 
@@ -1647,30 +1500,18 @@ button:active {
 .question-area p {
 
     margin-top:
-        10px;
+        9px;
 
     font-size:
-        12px;
+        11px;
 
     color:
-        rgba(
-            24,
-            25,
-            45,
-            .58
-        );
+        rgba(24,25,45,.57);
 
 }
 
 
-/* =========================================================
-   ANSWERS
-========================================================= */
-
 .answers {
-
-    padding:
-        6px 19px;
 
     display:
         flex;
@@ -1679,7 +1520,10 @@ button:active {
         column;
 
     gap:
-        10px;
+        9px;
+
+    padding:
+        6px 19px;
 
 }
 
@@ -1690,27 +1534,10 @@ button:active {
         100%;
 
     min-height:
-        62px;
+        59px;
 
-    border:
-        2px solid
-        rgba(
-            255,
-            255,
-            255,
-            .75
-        );
-
-    border-radius:
-        18px;
-
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            .8
-        );
+    padding:
+        8px 10px;
 
     display:
         flex;
@@ -1719,16 +1546,22 @@ button:active {
         center;
 
     gap:
-        11px;
+        10px;
 
-    padding:
-        8px 11px;
+    border:
+        2px solid rgba(255,255,255,.75);
+
+    border-radius:
+        18px;
+
+    background:
+        rgba(255,255,255,.82);
 
     text-align:
         left;
 
     transition:
-        .2s ease;
+        .18s ease;
 
 }
 
@@ -1743,34 +1576,28 @@ button:active {
 
 .answer.selected {
 
+    color:
+        white;
+
     background:
         var(--ink);
 
     border-color:
         var(--ink);
 
-    color:
-        white;
-
 }
 
 
 .answer-letter {
 
+    flex:
+        0 0 38px;
+
     width:
-        40px;
+        38px;
 
     height:
-        40px;
-
-    flex:
-        0 0 40px;
-
-    border-radius:
-        13px;
-
-    background:
-        white;
+        38px;
 
     display:
         flex;
@@ -1781,6 +1608,12 @@ button:active {
     justify-content:
         center;
 
+    border-radius:
+        13px;
+
+    background:
+        white;
+
     color:
         var(--ink);
 
@@ -1789,7 +1622,7 @@ button:active {
         sans-serif;
 
     font-size:
-        18px;
+        17px;
 
     font-weight:
         800;
@@ -1800,7 +1633,7 @@ button:active {
 .answer-text {
 
     font-size:
-        13px;
+        12px;
 
     line-height:
         1.25;
@@ -1810,10 +1643,6 @@ button:active {
 
 }
 
-
-/* =========================================================
-   QUIZ FOOTER
-========================================================= */
 
 .quiz-footer {
 
@@ -1827,29 +1656,24 @@ button:active {
         19px;
 
     bottom:
-        18px;
+        calc(15px + env(safe-area-inset-bottom));
 
 }
 
 
 .quiz-hint {
 
+    margin-bottom:
+        7px;
+
     text-align:
         center;
 
     font-size:
-        10px;
-
-    margin-bottom:
-        8px;
+        9px;
 
     color:
-        rgba(
-            24,
-            25,
-            45,
-            .48
-        );
+        rgba(24,25,45,.48);
 
 }
 
@@ -1863,7 +1687,7 @@ button:active {
     background:
         linear-gradient(
             145deg,
-            #ffbd50,
+            #ffbf54,
             #ff914b
         );
 
@@ -1872,11 +1696,15 @@ button:active {
 
 .result-content {
 
+    width:
+        100%;
+
     height:
         100%;
 
     padding:
-        78px 21px 21px;
+        72px 20px
+        calc(20px + env(safe-area-inset-bottom));
 
     display:
         flex;
@@ -1896,21 +1724,16 @@ button:active {
 .result-label {
 
     padding:
-        7px 12px;
+        6px 11px;
 
     border-radius:
         100px;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            .65
-        );
+        rgba(255,255,255,.65);
 
     font-size:
-        10px;
+        9px;
 
     font-weight:
         800;
@@ -1921,17 +1744,17 @@ button:active {
 .result-title {
 
     margin-top:
-        16px;
+        15px;
 
     font-family:
         "Baloo 2",
         sans-serif;
 
     font-size:
-        48px;
+        47px;
 
     line-height:
-        .84;
+        .85;
 
 }
 
@@ -1939,18 +1762,10 @@ button:active {
 .result-score {
 
     margin-top:
-        14px;
+        12px;
 
     font-size:
-        13px;
-
-    color:
-        rgba(
-            24,
-            25,
-            45,
-            .68
-        );
+        12px;
 
 }
 
@@ -1961,13 +1776,13 @@ button:active {
         relative;
 
     width:
-        210px;
+        205px;
 
     height:
-        200px;
+        190px;
 
     margin:
-        22px auto 7px;
+        18px auto 5px;
 
 }
 
@@ -1978,10 +1793,10 @@ button:active {
         absolute;
 
     width:
-        115px;
+        110px;
 
     height:
-        135px;
+        130px;
 
     left:
         48px;
@@ -1993,8 +1808,7 @@ button:active {
         var(--pink);
 
     border:
-        5px solid
-        var(--ink);
+        5px solid var(--ink);
 
     border-radius:
         18px;
@@ -2011,16 +1825,16 @@ button:active {
         absolute;
 
     left:
-        75px;
+        73px;
 
     top:
-        75px;
-
-    font-size:
-        53px;
+        72px;
 
     z-index:
         3;
+
+    font-size:
+        50px;
 
 }
 
@@ -2031,20 +1845,10 @@ button:active {
         absolute;
 
     width:
-        58px;
+        55px;
 
     height:
-        58px;
-
-    background:
-        white;
-
-    border:
-        4px solid
-        var(--ink);
-
-    border-radius:
-        17px;
+        55px;
 
     display:
         flex;
@@ -2055,8 +1859,17 @@ button:active {
     justify-content:
         center;
 
+    background:
+        white;
+
+    border:
+        4px solid var(--ink);
+
+    border-radius:
+        17px;
+
     font-size:
-        28px;
+        25px;
 
 }
 
@@ -2067,7 +1880,7 @@ button:active {
         4px;
 
     top:
-        90px;
+        85px;
 
     transform:
         rotate(-10deg);
@@ -2081,7 +1894,7 @@ button:active {
         2px;
 
     top:
-        48px;
+        42px;
 
     transform:
         rotate(10deg);
@@ -2092,21 +1905,16 @@ button:active {
 .result-description {
 
     max-width:
-        310px;
+        300px;
 
     font-size:
-        13px;
+        12px;
 
     line-height:
         1.45;
 
     color:
-        rgba(
-            24,
-            25,
-            45,
-            .65
-        );
+        rgba(24,25,45,.63);
 
 }
 
@@ -2116,14 +1924,14 @@ button:active {
     width:
         100%;
 
-    margin-top:
-        auto;
-
     display:
         flex;
 
     gap:
-        10px;
+        9px;
+
+    margin-top:
+        auto;
 
 }
 
@@ -2137,18 +1945,12 @@ button:active {
         var(--ink);
 
     box-shadow:
-        0 5px 0
-        rgba(
-            50,
-            30,
-            10,
-            .13
-        );
+        0 5px 0 rgba(40,25,10,.12);
 
 }
 
 
-.result-actions .btn.secondary {
+.result-actions .secondary {
 
     background:
         var(--pink);
@@ -2165,29 +1967,17 @@ button:active {
     position:
         absolute;
 
-    z-index:
-        100;
-
     left:
         50%;
 
     bottom:
-        90px;
+        85px;
 
-    transform:
-        translate(
-            -50%,
-            20px
-        );
-
-    opacity:
-        0;
-
-    pointer-events:
-        none;
+    z-index:
+        100;
 
     padding:
-        11px 17px;
+        10px 16px;
 
     border-radius:
         100px;
@@ -2199,7 +1989,7 @@ button:active {
         white;
 
     font-size:
-        12px;
+        11px;
 
     font-weight:
         700;
@@ -2207,8 +1997,17 @@ button:active {
     white-space:
         nowrap;
 
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+    transform:
+        translate(-50%, 15px);
+
     transition:
-        .3s ease;
+        .25s ease;
 
 }
 
@@ -2222,14 +2021,14 @@ button:active {
     position:
         absolute;
 
+    top:
+        -20px;
+
     width:
         8px;
 
     height:
         12px;
-
-    top:
-        -20px;
 
     border-radius:
         3px;
@@ -2238,13 +2037,14 @@ button:active {
         90;
 
     animation:
-        fall var(--duration)
+        confettiFall
+        var(--duration)
         linear forwards;
 
 }
 
 
-@keyframes fall {
+@keyframes confettiFall {
 
     to {
 
@@ -2261,7 +2061,7 @@ button:active {
 
 
 /* =========================================================
-   MOBILE SMALL
+   SMALL PHONE
 ========================================================= */
 
 @media (max-width: 380px) {
@@ -2275,14 +2075,11 @@ button:active {
         height:
             calc(100% - 24px);
 
-        margin:
-            12px;
-
-        padding:
-            28px 20px 24px;
-
         border-radius:
             27px;
+
+        padding:
+            24px 19px;
 
     }
 
@@ -2295,14 +2092,11 @@ button:active {
         height:
             76px;
 
-        padding:
-            9px;
-
         border-radius:
             23px;
 
         margin-bottom:
-            17px;
+            15px;
 
     }
 
@@ -2310,7 +2104,7 @@ button:active {
     .welcome-content h1 {
 
         font-size:
-            44px;
+            43px;
 
     }
 
@@ -2318,10 +2112,10 @@ button:active {
     .welcome-content p {
 
         max-width:
-            265px;
+            260px;
 
         margin:
-            16px auto 21px;
+            15px auto 20px;
 
         font-size:
             12px;
@@ -2329,21 +2123,13 @@ button:active {
     }
 
 
-    .welcome-content .btn {
+    .game-carousel {
 
-        height:
-            53px;
+        padding-left:
+            24px;
 
-        border-radius:
-            17px;
-
-    }
-
-
-    .home-heading h1 {
-
-        font-size:
-            36px;
+        padding-right:
+            24px;
 
     }
 
@@ -2351,10 +2137,19 @@ button:active {
     .game-card {
 
         flex-basis:
-            75vw;
+            78vw;
+
+        width:
+            78vw;
 
         height:
-            310px;
+            285px;
+
+        min-height:
+            260px;
+
+        border-radius:
+            25px;
 
     }
 
@@ -2363,113 +2158,6 @@ button:active {
 
         font-size:
             30px;
-
-    }
-
-
-    .question-area h1 {
-
-        font-size:
-            34px;
-
-    }
-
-
-    .answer {
-
-        min-height:
-            58px;
-
-    }
-
-
-    .answer-letter {
-
-        width:
-            37px;
-
-        height:
-            37px;
-
-        flex-basis:
-            37px;
-
-    }
-
-}
-
-
-/* =========================================================
-   SHORT SCREEN
-========================================================= */
-
-@media (max-height: 700px) {
-
-
-    .welcome-content {
-
-        padding:
-            22px 20px;
-
-    }
-
-
-    .welcome-logo {
-
-        width:
-            70px;
-
-        height:
-            70px;
-
-        margin-bottom:
-            14px;
-
-    }
-
-
-    .welcome-content h1 {
-
-        font-size:
-            42px;
-
-    }
-
-
-    .welcome-content p {
-
-        margin:
-            13px auto 17px;
-
-        font-size:
-            12px;
-
-    }
-
-
-    .welcome-content .btn {
-
-        height:
-            50px;
-
-    }
-
-
-    .home-heading {
-
-        padding-top:
-            5px;
-
-    }
-
-
-    .game-card {
-
-        height:
-            290px;
-
-        min-height:
-            290px;
 
     }
 
@@ -2493,7 +2181,7 @@ button:active {
     .answer {
 
         min-height:
-            54px;
+            55px;
 
     }
 
@@ -2501,24 +2189,142 @@ button:active {
     .answer-letter {
 
         width:
-            35px;
+            36px;
 
         height:
-            35px;
+            36px;
 
         flex-basis:
-            35px;
+            36px;
 
     }
 
 
-    .result-illustration {
+    .result-title {
 
-        transform:
-            scale(.85);
+        font-size:
+            43px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SHORT PHONE
+========================================================= */
+
+@media (max-height: 700px) {
+
+
+    .welcome-content {
+
+        padding-top:
+            20px;
+
+        padding-bottom:
+            20px;
+
+    }
+
+
+    .welcome-logo {
+
+        width:
+            70px;
+
+        height:
+            70px;
+
+        margin-bottom:
+            12px;
+
+    }
+
+
+    .welcome-content h1 {
+
+        font-size:
+            41px;
+
+    }
+
+
+    .welcome-content p {
 
         margin:
-            3px auto -5px;
+            12px auto 16px;
+
+    }
+
+
+    .game-carousel {
+
+        padding-top:
+            12px;
+
+        padding-bottom:
+            12px;
+
+    }
+
+
+    .game-card {
+
+        height:
+            260px;
+
+        min-height:
+            250px;
+
+    }
+
+
+    .game-card h2 {
+
+        font-size:
+            29px;
+
+    }
+
+
+    .mascot {
+
+        transform:
+            scale(.88);
+
+        transform-origin:
+            bottom right;
+
+    }
+
+
+    .question-area h1 {
+
+        font-size:
+            32px;
+
+    }
+
+
+    .answer {
+
+        min-height:
+            51px;
+
+    }
+
+
+    .answer-letter {
+
+        width:
+            34px;
+
+        height:
+            34px;
+
+        flex-basis:
+            34px;
 
     }
 
@@ -2538,7 +2344,7 @@ button:active {
 
 
 <!-- =====================================================
-     WELCOME
+     PAGE 1
 ===================================================== -->
 
 <section
@@ -2553,7 +2359,7 @@ button:active {
 
             <img
                 src="icon.webp"
-                alt="Couple Pop Icon"
+                alt="Couple Pop"
             >
 
         </div>
@@ -2574,7 +2380,7 @@ button:active {
 
             Game kecil buat kalian
             yang lagi LDR, lagi call,
-            atau cuma lagi gabut bareng.
+            atau cuma lagi gabut bareng. 💛
 
         </p>
 
@@ -2595,7 +2401,7 @@ button:active {
 
 
 <!-- =====================================================
-     HOME
+     PAGE 2 — GAME LIST
 ===================================================== -->
 
 <section
@@ -2622,11 +2428,7 @@ button:active {
                 color:#9a5a1c;
             ">
 
-            💛
-
-            <span>
-                Couple Game
-            </span>
+            💛 Couple Game
 
         </div>
 
@@ -2658,8 +2460,7 @@ button:active {
 
             <p>
 
-                Swipe card untuk lihat
-                game lainnya 👀
+                Geser card ke kiri atau kanan 👆
 
             </p>
 
@@ -2667,6 +2468,10 @@ button:active {
         </div>
 
 
+
+        <!-- =================================================
+             CAROUSEL
+        ================================================= -->
 
         <div class="game-area">
 
@@ -2676,11 +2481,10 @@ button:active {
                 id="gameCarousel">
 
 
-                <!-- CARD 1 -->
+                <!-- GAME 1 -->
 
                 <article
-                    class="game-card mint"
-                    onclick="selectGame(0)">
+                    class="game-card mint">
 
 
                     <div
@@ -2711,8 +2515,7 @@ button:active {
                         </p>
 
 
-                        <div
-                            class="mascot">
+                        <div class="mascot">
 
 
                             <div
@@ -2754,11 +2557,10 @@ button:active {
 
 
 
-                <!-- CARD 2 -->
+                <!-- GAME 2 -->
 
                 <article
-                    class="game-card pink"
-                    onclick="selectGame(1)">
+                    class="game-card pink">
 
 
                     <div
@@ -2789,14 +2591,13 @@ button:active {
                         </p>
 
 
-                        <div
-                            class="mascot">
+                        <div class="mascot">
 
 
                             <div
                                 class="mascot-hair"
                                 style="
-                                background:#315a83;
+                                    background:#315a83;
                                 ">
                             </div>
 
@@ -2824,7 +2625,7 @@ button:active {
                             <div
                                 class="mascot-body"
                                 style="
-                                background:#acd8ff;
+                                    background:#acd8ff;
                                 ">
                             </div>
 
@@ -2838,11 +2639,10 @@ button:active {
 
 
 
-                <!-- CARD 3 -->
+                <!-- GAME 3 -->
 
                 <article
-                    class="game-card blue"
-                    onclick="selectGame(2)">
+                    class="game-card blue">
 
 
                     <div
@@ -2873,14 +2673,13 @@ button:active {
                         </p>
 
 
-                        <div
-                            class="mascot">
+                        <div class="mascot">
 
 
                             <div
                                 class="mascot-hair"
                                 style="
-                                background:#754b2d;
+                                    background:#754b2d;
                                 ">
                             </div>
 
@@ -2908,7 +2707,7 @@ button:active {
                             <div
                                 class="mascot-body"
                                 style="
-                                background:#ffe58c;
+                                    background:#ffe58c;
                                 ">
                             </div>
 
@@ -2922,11 +2721,10 @@ button:active {
 
 
 
-                <!-- CARD 4 -->
+                <!-- GAME 4 -->
 
                 <article
-                    class="game-card purple"
-                    onclick="selectGame(3)">
+                    class="game-card purple">
 
 
                     <div
@@ -2957,14 +2755,13 @@ button:active {
                         </p>
 
 
-                        <div
-                            class="mascot">
+                        <div class="mascot">
 
 
                             <div
                                 class="mascot-hair"
                                 style="
-                                background:#3c355e;
+                                    background:#3c355e;
                                 ">
                             </div>
 
@@ -2992,7 +2789,7 @@ button:active {
                             <div
                                 class="mascot-body"
                                 style="
-                                background:#f8b7dc;
+                                    background:#f8b7dc;
                                 ">
                             </div>
 
@@ -3041,6 +2838,10 @@ button:active {
 
 
 
+        <!-- =================================================
+             PLAY BUTTON
+        ================================================= -->
+
         <div class="home-cta">
 
 
@@ -3064,7 +2865,7 @@ button:active {
 
 
 <!-- =====================================================
-     QUIZ
+     PAGE 3 — QUIZ
 ===================================================== -->
 
 <section
@@ -3144,7 +2945,8 @@ button:active {
         </div>
 
 
-        <h1 id="questionText">
+        <h1
+            id="questionText">
 
             Apa makanan kesukaanku?
 
@@ -3153,8 +2955,8 @@ button:active {
 
         <p>
 
-            Jawab sesuai yang kamu
-            tahu tentang pasanganmu 👀
+            Jawab sesuai yang kamu tahu
+            tentang pasanganmu 👀
 
         </p>
 
@@ -3183,7 +2985,6 @@ button:active {
         <button
             class="btn btn-mint"
             id="nextButton"
-            onclick="nextQuestion()"
             disabled>
 
             Pilih Jawaban
@@ -3211,8 +3012,8 @@ button:active {
         class="icon-btn"
         style="
             position:absolute;
-            top:18px;
-            right:18px;
+            top:17px;
+            right:17px;
             z-index:20;
         "
         onclick="showScreen('home')">
@@ -3220,7 +3021,6 @@ button:active {
         ×
 
     </button>
-
 
 
     <div class="result-content">
@@ -3254,7 +3054,6 @@ button:active {
             / 30
 
         </div>
-
 
 
         <div
@@ -3293,7 +3092,6 @@ button:active {
         </div>
 
 
-
         <p class="result-description">
 
             Yang penting bukan siapa yang
@@ -3303,9 +3101,7 @@ button:active {
         </p>
 
 
-
-        <div
-            class="result-actions">
+        <div class="result-actions">
 
 
             <button
@@ -3356,11 +3152,6 @@ button:active {
 
 const games = [
 
-
-    /* =====================================================
-       COUPLE QUIZ
-    ===================================================== */
-
     {
 
         title:
@@ -3388,7 +3179,6 @@ const games = [
 
             },
 
-
             {
 
                 question:
@@ -3409,7 +3199,6 @@ const games = [
 
             },
 
-
             {
 
                 question:
@@ -3417,11 +3206,11 @@ const games = [
 
                 answers: [
 
-                    "Langsung call 📞",
+                    "📞 Langsung call",
 
-                    "Balas 'sabar ya' 😭",
+                    "😭 Balas 'sabar ya'",
 
-                    "Kirim foto random 🤳"
+                    "🤳 Kirim foto random"
 
                 ],
 
@@ -3434,10 +3223,6 @@ const games = [
 
     },
 
-
-    /* =====================================================
-       THIS OR THAT
-    ===================================================== */
 
     {
 
@@ -3466,7 +3251,6 @@ const games = [
 
             },
 
-
             {
 
                 question:
@@ -3486,7 +3270,6 @@ const games = [
                     1
 
             },
-
 
             {
 
@@ -3512,10 +3295,6 @@ const games = [
 
     },
 
-
-    /* =====================================================
-       WHO IS MORE
-    ===================================================== */
 
     {
 
@@ -3544,7 +3323,6 @@ const games = [
 
             },
 
-
             {
 
                 question:
@@ -3564,7 +3342,6 @@ const games = [
                     1
 
             },
-
 
             {
 
@@ -3590,10 +3367,6 @@ const games = [
 
     },
 
-
-    /* =====================================================
-       TRUTH OR DARE
-    ===================================================== */
 
     {
 
@@ -3622,7 +3395,6 @@ const games = [
 
             },
 
-
             {
 
                 question:
@@ -3642,7 +3414,6 @@ const games = [
                     0
 
             },
-
 
             {
 
@@ -3675,17 +3446,13 @@ const games = [
    STATE
 ========================================================= */
 
-let selectedGame =
-    0;
+let selectedGame = 0;
 
-let currentQuestion =
-    0;
+let currentQuestion = 0;
 
-let score =
-    0;
+let score = 0;
 
-let selectedAnswer =
-    null;
+let selectedAnswer = null;
 
 
 /* =========================================================
@@ -3713,24 +3480,89 @@ function showScreen(id) {
         return;
 
 
-    requestAnimationFrame(() => {
+    setTimeout(() => {
 
         target.classList.add(
             "active"
         );
 
-    });
+    }, 20);
 
 }
 
 
 /* =========================================================
-   HOME
+   OPEN HOME
 ========================================================= */
 
 function openHome() {
 
     showScreen("home");
+
+}
+
+
+/* =========================================================
+   CAROUSEL ELEMENT
+========================================================= */
+
+const carousel =
+    document.getElementById(
+        "gameCarousel"
+    );
+
+
+const cards =
+    document.querySelectorAll(
+        ".game-card"
+    );
+
+
+const dots =
+    document.querySelectorAll(
+        ".dot"
+    );
+
+
+const playButton =
+    document.getElementById(
+        "playSelected"
+    );
+
+
+/* =========================================================
+   CENTER CARD
+========================================================= */
+
+function centerCard(index) {
+
+    if (!cards[index])
+        return;
+
+
+    const card =
+        cards[index];
+
+
+    const scrollLeft =
+        card.offsetLeft
+        -
+        (
+            carousel.clientWidth
+            -
+            card.offsetWidth
+        ) / 2;
+
+
+    carousel.scrollTo({
+
+        left:
+            scrollLeft,
+
+        behavior:
+            "smooth"
+
+    });
 
 }
 
@@ -3745,89 +3577,216 @@ function selectGame(index) {
         index;
 
 
-    document
-        .querySelectorAll(".dot")
-        .forEach(
-            (dot, i) => {
+    cards.forEach(
+        (card, i) => {
 
-                dot.classList.toggle(
-                    "active",
-                    i === index
-                );
+            card.style.opacity =
+                i === index
+                    ? "1"
+                    : ".65";
 
-            }
-        );
+            card.style.transform =
+                i === index
+                    ? "scale(1)"
+                    : "scale(.96)";
 
-
-    document
-        .querySelectorAll(".game-card")
-        .forEach(
-            (card, i) => {
-
-                if (
-                    i === index
-                ) {
-
-                    card.style.opacity =
-                        "1";
-
-                    card.style.transform =
-                        "scale(1)";
-
-                }
-
-                else {
-
-                    card.style.opacity =
-                        ".72";
-
-                    card.style.transform =
-                        "scale(.96)";
-
-                }
-
-            }
-        );
+        }
+    );
 
 
-    document.getElementById(
-        "playSelected"
-    ).textContent =
+    dots.forEach(
+        (dot, i) => {
+
+            dot.classList.toggle(
+                "active",
+                i === index
+            );
+
+        }
+    );
+
+
+    playButton.textContent =
         games[index].title;
 
 }
 
 
 /* =========================================================
-   START GAME
+   CLICK CARD
 ========================================================= */
 
-function startSelectedGame() {
+cards.forEach(
+    (card, index) => {
 
-    currentQuestion =
+        card.addEventListener(
+            "click",
+            () => {
+
+                selectGame(index);
+
+                centerCard(index);
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================================================
+   SCROLL DETECTION
+========================================================= */
+
+let scrollTimer;
+
+
+carousel.addEventListener(
+    "scroll",
+    () => {
+
+        clearTimeout(
+            scrollTimer
+        );
+
+
+        scrollTimer =
+            setTimeout(
+                updateCarousel,
+                60
+            );
+
+    },
+    {
+        passive: true
+    }
+);
+
+
+/* =========================================================
+   UPDATE CAROUSEL
+========================================================= */
+
+function updateCarousel() {
+
+    const center =
+        carousel.scrollLeft
+        +
+        carousel.clientWidth / 2;
+
+
+    let closest =
         0;
 
-    score =
-        0;
-
-    selectedAnswer =
-        null;
+    let minDistance =
+        Infinity;
 
 
-    document.getElementById(
-        "score"
-    ).textContent =
-        score;
+    cards.forEach(
+        (card, index) => {
+
+            const cardCenter =
+                card.offsetLeft
+                +
+                card.offsetWidth / 2;
 
 
-    renderQuestion();
+            const distance =
+                Math.abs(
+                    center -
+                    cardCenter
+                );
 
 
-    showScreen(
-        "quiz"
+            if (
+                distance <
+                minDistance
+            ) {
+
+                minDistance =
+                    distance;
+
+                closest =
+                    index;
+
+            }
+
+        }
     );
 
+
+    selectedGame =
+        closest;
+
+
+    cards.forEach(
+        (card, index) => {
+
+            card.style.opacity =
+                index === closest
+                    ? "1"
+                    : ".65";
+
+            card.style.transform =
+                index === closest
+                    ? "scale(1)"
+                    : "scale(.96)";
+
+        }
+    );
+
+
+    dots.forEach(
+        (dot, index) => {
+
+            dot.classList.toggle(
+                "active",
+                index === closest
+            );
+
+        }
+    );
+
+
+    playButton.textContent =
+        games[closest].title;
+
 }
+
+
+/* =========================================================
+   START SELECTED GAME
+========================================================= */
+
+playButton.addEventListener(
+    "click",
+    () => {
+
+        currentQuestion =
+            0;
+
+        score =
+            0;
+
+        selectedAnswer =
+            null;
+
+
+        document.getElementById(
+            "score"
+        ).textContent =
+            "0";
+
+
+        renderQuestion();
+
+
+        showScreen(
+            "quiz"
+        );
+
+    }
+);
 
 
 /* =========================================================
@@ -3853,11 +3812,11 @@ function renderQuestion() {
         `QUESTION ${
             String(
                 currentQuestion + 1
-            ).padStart(2,"0")
+            ).padStart(2, "0")
         } / ${
             String(
                 game.questions.length
-            ).padStart(2,"0")
+            ).padStart(2, "0")
         }`;
 
 
@@ -3883,13 +3842,13 @@ function renderQuestion() {
         }%`;
 
 
-    const answers =
+    const answerContainer =
         document.getElementById(
             "answers"
         );
 
 
-    answers.innerHTML =
+    answerContainer.innerHTML =
         "";
 
 
@@ -3927,8 +3886,7 @@ function renderQuestion() {
 
             button.innerHTML = `
 
-                <span
-                    class="answer-letter">
+                <span class="answer-letter">
 
                     ${String.fromCharCode(
                         65 + index
@@ -3936,8 +3894,7 @@ function renderQuestion() {
 
                 </span>
 
-                <span
-                    class="answer-text">
+                <span class="answer-text">
 
                     ${answer}
 
@@ -3946,21 +3903,22 @@ function renderQuestion() {
             `;
 
 
-            button.onclick =
-                function() {
+            button.addEventListener(
+                "click",
+                () => {
 
                     chooseAnswer(
                         index,
                         button
                     );
 
-                };
-
-
-            answers.appendChild(
-                button
+                }
             );
 
+
+            answerContainer.appendChild(
+                button
+            );
 
         }
     );
@@ -4000,6 +3958,13 @@ function chooseAnswer(
         index;
 
 
+    const lastQuestion =
+
+        currentQuestion ===
+        games[selectedGame]
+            .questions.length - 1;
+
+
     const nextButton =
         document.getElementById(
             "nextButton"
@@ -4010,19 +3975,10 @@ function chooseAnswer(
         false;
 
 
-    const lastQuestion =
-
-        currentQuestion ===
-        games[selectedGame]
-            .questions.length - 1;
-
-
     nextButton.textContent =
 
         lastQuestion
-
             ? "Lihat Hasil ✨"
-
             : "Lanjut →";
 
 }
@@ -4032,74 +3988,79 @@ function chooseAnswer(
    NEXT QUESTION
 ========================================================= */
 
-function nextQuestion() {
+document
+    .getElementById(
+        "nextButton"
+    )
+    .addEventListener(
+        "click",
+        () => {
 
 
-    if (
-        selectedAnswer === null
-    ) {
+            if (
+                selectedAnswer === null
+            ) {
 
-        showToast(
-            "Pilih jawaban dulu ya 👀"
-        );
+                return;
 
-        return;
-
-    }
+            }
 
 
-    const current =
-        games[selectedGame]
-            .questions[
-                currentQuestion
-            ];
+            const current =
+                games[selectedGame]
+                    .questions[
+                        currentQuestion
+                    ];
 
 
-    if (
-        selectedAnswer ===
-        current.correct
-    ) {
+            if (
+                selectedAnswer ===
+                current.correct
+            ) {
 
-        score +=
-            10;
-
-
-        document.getElementById(
-            "score"
-        ).textContent =
-            score;
-
-    }
+                score +=
+                    10;
 
 
-    if (
-        currentQuestion <
-        games[selectedGame]
-            .questions.length - 1
-    ) {
+                document.getElementById(
+                    "score"
+                ).textContent =
+                    score;
 
-        currentQuestion++;
+            }
 
-        renderQuestion();
 
-    }
+            if (
+                currentQuestion <
+                games[selectedGame]
+                    .questions.length - 1
+            ) {
 
-    else {
+                currentQuestion++;
 
-        document.getElementById(
-            "finalScore"
-        ).textContent =
-            score;
+                renderQuestion();
 
-        createConfetti();
+            }
 
-        showScreen(
-            "result"
-        );
+            else {
 
-    }
+                document.getElementById(
+                    "finalScore"
+                ).textContent =
+                    score;
 
-}
+
+                createConfetti();
+
+
+                showScreen(
+                    "result"
+                );
+
+            }
+
+        }
+    );
 
 
 /* =========================================================
@@ -4108,7 +4069,28 @@ function nextQuestion() {
 
 function restartGame() {
 
-    startSelectedGame();
+    currentQuestion =
+        0;
+
+    score =
+        0;
+
+    selectedAnswer =
+        null;
+
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        "0";
+
+
+    renderQuestion();
+
+
+    showScreen(
+        "quiz"
+    );
 
 }
 
@@ -4129,7 +4111,7 @@ function shareGame() {
                 "Couple Pop 💛",
 
             text:
-                "Yuk main Couple Pop bareng aku 😭💛"
+                "Yuk main Couple Pop bareng aku 💛"
 
         });
 
@@ -4150,13 +4132,12 @@ function shareGame() {
    TOAST
 ========================================================= */
 
-let toastTimeout;
+let toastTimer;
 
 
 function showToast(
     message
 ) {
-
 
     const toast =
         document.getElementById(
@@ -4177,11 +4158,11 @@ function showToast(
 
 
     clearTimeout(
-        toastTimeout
+        toastTimer
     );
 
 
-    toastTimeout =
+    toastTimer =
         setTimeout(
             () => {
 
@@ -4189,7 +4170,7 @@ function showToast(
                     "0";
 
                 toast.style.transform =
-                    "translate(-50%,20px)";
+                    "translate(-50%,15px)";
 
             },
             1800
@@ -4204,7 +4185,6 @@ function showToast(
 
 function createConfetti() {
 
-
     const phone =
         document.querySelector(
             ".phone"
@@ -4213,15 +4193,15 @@ function createConfetti() {
 
     const colors = [
 
-        "#ffafd8",
+        "#ffb5d9",
 
-        "#acd8ff",
+        "#b5dcff",
 
-        "#ffe46b",
+        "#ffe067",
 
-        "#9bdfd5",
+        "#a9e6dc",
 
-        "#c9b7f4",
+        "#cdbcf5",
 
         "#ffffff"
 
@@ -4230,7 +4210,7 @@ function createConfetti() {
 
     for (
         let i = 0;
-        i < 40;
+        i < 45;
         i++
     ) {
 
@@ -4246,9 +4226,7 @@ function createConfetti() {
 
 
         piece.style.left =
-            Math.random() *
-            100 +
-            "%";
+            Math.random() * 100 + "%";
 
 
         piece.style.background =
@@ -4263,23 +4241,12 @@ function createConfetti() {
 
         piece.style.setProperty(
             "--duration",
-
-            (
-                2 +
-                Math.random() * 2
-            )
-            +
-            "s"
-
+            (2 + Math.random() * 2) + "s"
         );
 
 
         piece.style.animationDelay =
-            (
-                Math.random() * .7
-            )
-            +
-            "s";
+            Math.random() * .6 + "s";
 
 
         phone.appendChild(
@@ -4293,7 +4260,7 @@ function createConfetti() {
                 piece.remove();
 
             },
-            4000
+            4500
         );
 
     }
@@ -4302,88 +4269,66 @@ function createConfetti() {
 
 
 /* =========================================================
-   CAROUSEL
+   INITIALIZE
 ========================================================= */
 
-const carousel =
-    document.getElementById(
-        "gameCarousel"
-    );
+selectGame(0);
 
 
-carousel.addEventListener(
-    "scroll",
+/*
+   Pastikan card pertama
+   benar-benar berada di tengah
+*/
+
+window.addEventListener(
+    "load",
     () => {
 
+        setTimeout(
+            () => {
 
-        const cards =
-            document.querySelectorAll(
-                ".game-card"
-            );
+                centerCard(0);
 
-
-        const center =
-            carousel.scrollLeft
-            +
-            carousel.clientWidth / 2;
-
-
-        let closest =
-            0;
-
-
-        let distance =
-            Infinity;
-
-
-        cards.forEach(
-            (card, index) => {
-
-
-                const cardCenter =
-                    card.offsetLeft
-                    +
-                    card.offsetWidth / 2;
-
-
-                const currentDistance =
-                    Math.abs(
-                        center -
-                        cardCenter
-                    );
-
-
-                if (
-                    currentDistance <
-                    distance
-                ) {
-
-                    distance =
-                        currentDistance;
-
-                    closest =
-                        index;
-
-                }
-
-            }
+            },
+            100
         );
-
-
-        selectGame(
-            closest
-        );
-
 
     }
 );
 
 
 /* =========================================================
-   INITIAL
+   PREVENT ACCIDENTAL VERTICAL PAGE SCROLL
 ========================================================= */
 
-selectGame(0);
+document.addEventListener(
+    "touchmove",
+    function(e) {
+
+        const target =
+            e.target.closest(
+                ".game-carousel"
+            );
+
+
+        if (
+            !target
+        ) {
+
+            return;
+
+        }
+
+        /*
+          Carousel hanya menangani
+          swipe horizontal.
+        */
+
+    },
+    {
+        passive: true
+    }
+);
 
 </script>
 
