@@ -1,20 +1,31 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
 <title>Couple Game</title>
+
 
 <!-- =====================================================
      FONT
 ===================================================== -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
 
 <style>
@@ -29,6 +40,7 @@
     --cream-2: #fff9ec;
 
     --ink: #19192d;
+
     --text: #666777;
     --soft-text: #8b8b98;
 
@@ -36,19 +48,9 @@
     --yellow-light: #fff0b4;
 
     --mint: #a9e4dc;
-    --mint-light: #c9f0ea;
-
     --pink: #f8b7d6;
-    --pink-light: #ffd5e8;
-
     --blue: #b9dcfa;
-    --blue-light: #dceefe;
-
     --purple: #d6c6f3;
-    --purple-light: #ebe2fa;
-
-    --orange: #ffb45d;
-    --orange-dark: #ec8d35;
 
     --shadow:
         0 14px 35px rgba(25, 25, 45, .08);
@@ -60,19 +62,27 @@
 ===================================================== */
 
 * {
+
     margin: 0;
     padding: 0;
+
     box-sizing: border-box;
+
     -webkit-tap-highlight-color: transparent;
 }
 
+
 html {
+
     width: 100%;
     min-height: 100%;
+
     background: var(--cream);
 }
 
+
 body {
+
     width: 100%;
     min-height: 100dvh;
 
@@ -82,9 +92,25 @@ body {
 
     color: var(--ink);
 
-    font-family: "DM Sans", sans-serif;
+    font-family:
+        "DM Sans",
+        sans-serif;
 
     overflow-x: hidden;
+}
+
+
+button {
+
+    font-family: inherit;
+}
+
+
+img {
+
+    max-width: 100%;
+
+    display: block;
 }
 
 
@@ -93,21 +119,20 @@ body {
 ===================================================== */
 
 .app {
+
     width: 100%;
     min-height: 100dvh;
 
     display: flex;
+
     justify-content: center;
 
     background: var(--cream);
 }
 
 
-/* =====================================================
-   PHONE
-===================================================== */
-
 .phone {
+
     width: 100%;
     max-width: 430px;
 
@@ -121,11 +146,8 @@ body {
 }
 
 
-/* =====================================================
-   SCREEN
-===================================================== */
-
 .screen {
+
     width: 100%;
     min-height: 100dvh;
 
@@ -136,16 +158,54 @@ body {
 
 
 /* =====================================================
-   COMMON
+   MUSIC BUTTON
 ===================================================== */
 
-button {
-    font-family: inherit;
+.music-btn {
+
+    position: fixed;
+
+    right: 18px;
+    top: 18px;
+
+    width: 45px;
+    height: 45px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.94);
+
+    color: var(--ink);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 19px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 7px 20px rgba(25,25,45,.12);
+
+    z-index: 9999;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
 }
 
-img {
-    max-width: 100%;
-    display: block;
+
+.music-btn:active {
+
+    transform: scale(.9);
+
+    box-shadow:
+        0 3px 10px rgba(25,25,45,.10);
 }
 
 
@@ -154,30 +214,37 @@ img {
 ===================================================== */
 
 #welcome {
+
     min-height: 100dvh;
 
     display: flex;
+
     align-items: center;
+
     justify-content: center;
 
     padding: 30px;
 
     background:
+
         radial-gradient(
             circle at 20% 15%,
             #fff3b9 0,
             transparent 30%
         ),
+
         radial-gradient(
             circle at 90% 80%,
             #ffd9e9 0,
             transparent 30%
         ),
+
         var(--cream);
 }
 
 
 .welcome-box {
+
     width: 100%;
     max-width: 340px;
 
@@ -186,35 +253,43 @@ img {
 
 
 .welcome-icon {
+
     width: 125px;
     height: 125px;
 
-    margin: 0 auto 25px;
+    margin:
+        0 auto 25px;
 
     object-fit: contain;
 
     filter:
         drop-shadow(
-            0 12px 15px rgba(25,25,45,.10)
+            0 12px 15px
+            rgba(25,25,45,.10)
         );
 }
 
 
 .welcome-label {
+
     display: inline-flex;
 
     align-items: center;
     justify-content: center;
 
-    padding: 9px 17px;
+    padding:
+        9px 17px;
 
     border-radius: 50px;
 
-    background: var(--yellow-light);
+    background:
+        var(--yellow-light);
 
-    color: #9a642e;
+    color:
+        #9a642e;
 
     font-size: 13px;
+
     font-weight: 800;
 
     letter-spacing: .4px;
@@ -224,9 +299,13 @@ img {
 
 
 .welcome-title {
-    font-family: "Baloo 2", sans-serif;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
 
     font-size: 45px;
+
     line-height: .95;
 
     font-weight: 800;
@@ -238,7 +317,9 @@ img {
 
 
 .welcome-text {
-    color: var(--text);
+
+    color:
+        var(--text);
 
     font-size: 15px;
 
@@ -249,35 +330,45 @@ img {
 
 
 .start-btn {
+
     width: 100%;
+
     height: 58px;
 
     border: none;
+
     border-radius: 20px;
 
-    background: var(--ink);
+    background:
+        var(--ink);
 
     color: white;
 
     font-size: 17px;
+
     font-weight: 800;
 
     cursor: pointer;
 
     box-shadow:
         0 7px 0 #0d0d1b,
-        0 12px 25px rgba(25,25,45,.12);
+        0 12px 25px
+        rgba(25,25,45,.12);
 
-    transition: .15s ease;
+    transition:
+        .15s ease;
 }
 
 
 .start-btn:active {
-    transform: translateY(5px);
+
+    transform:
+        translateY(5px);
 
     box-shadow:
         0 2px 0 #0d0d1b,
-        0 6px 12px rgba(25,25,45,.10);
+        0 6px 12px
+        rgba(25,25,45,.10);
 }
 
 
@@ -286,18 +377,25 @@ img {
 ===================================================== */
 
 #home {
+
     min-height: 100dvh;
 
     padding:
         28px 0
-        calc(35px + env(safe-area-inset-bottom));
+        calc(
+            35px +
+            env(safe-area-inset-bottom)
+        );
 
-    background: var(--cream);
+    background:
+        var(--cream);
 
     overflow-x: hidden;
+
     overflow-y: auto;
 
-    -webkit-overflow-scrolling: touch;
+    -webkit-overflow-scrolling:
+        touch;
 }
 
 
@@ -306,19 +404,25 @@ img {
 ===================================================== */
 
 .home-topbar {
+
     width: 100%;
 
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
 
-    padding: 0 32px;
+    padding:
+        0 32px;
 
-    margin-bottom: 42px;
+    margin-bottom:
+        42px;
 }
 
 
 .back-btn {
+
     width: 58px;
     height: 58px;
 
@@ -326,41 +430,54 @@ img {
 
     border-radius: 50%;
 
-    background: white;
+    background:
+        white;
 
     display: flex;
+
     align-items: center;
     justify-content: center;
 
-    color: var(--ink);
+    color:
+        var(--ink);
 
     font-size: 28px;
+
     font-weight: 600;
 
-    box-shadow: var(--shadow);
+    box-shadow:
+        var(--shadow);
 
     cursor: pointer;
 }
 
 
 .game-label {
+
     min-height: 58px;
 
     display: flex;
+
     align-items: center;
 
-    padding: 0 21px;
+    padding:
+        0 21px;
 
-    border-radius: 50px;
+    border-radius:
+        50px;
 
-    background: #fff0ca;
+    background:
+        #fff0ca;
 
-    color: #9b642e;
+    color:
+        #9b642e;
 
     font-size: 16px;
+
     font-weight: 800;
 
-    white-space: nowrap;
+    white-space:
+        nowrap;
 }
 
 
@@ -369,50 +486,67 @@ img {
 ===================================================== */
 
 .home-hero {
-    padding: 0 41px;
 
-    margin-bottom: 30px;
+    padding:
+        0 41px;
+
+    margin-bottom:
+        30px;
 }
 
 
 .hero-badge {
+
     display: inline-flex;
 
     align-items: center;
 
-    padding: 8px 18px;
+    padding:
+        8px 18px;
 
-    border-radius: 50px;
+    border-radius:
+        50px;
 
-    background: var(--yellow-light);
+    background:
+        var(--yellow-light);
 
-    color: #a06a31;
+    color:
+        #a06a31;
 
     font-size: 13px;
+
     font-weight: 800;
 
     letter-spacing: .4px;
 
-    margin-bottom: 18px;
+    margin-bottom:
+        18px;
 }
 
 
 .hero-title {
-    font-family: "Baloo 2", sans-serif;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
 
     font-size: 52px;
+
     line-height: .96;
 
     font-weight: 800;
 
     letter-spacing: -2px;
 
-    margin-bottom: 22px;
+    margin-bottom:
+        22px;
 }
 
 
 .hero-subtitle {
-    color: #858591;
+
+    color:
+        #858591;
 
     font-size: 17px;
 
@@ -421,10 +555,11 @@ img {
 
 
 /* =====================================================
-   GAME CAROUSEL WRAPPER
+   CAROUSEL
 ===================================================== */
 
 .carousel-wrapper {
+
     width: 100%;
 
     position: relative;
@@ -432,10 +567,6 @@ img {
     margin-top: 6px;
 }
 
-
-/* =====================================================
-   GAME CAROUSEL
-===================================================== */
 
 .game-carousel {
 
@@ -446,6 +577,7 @@ img {
     gap: 18px;
 
     overflow-x: auto;
+
     overflow-y: hidden;
 
     padding:
@@ -453,20 +585,28 @@ img {
         44px
         12px;
 
-    scroll-snap-type: x mandatory;
+    scroll-snap-type:
+        x mandatory;
 
-    scroll-behavior: smooth;
+    scroll-behavior:
+        smooth;
 
-    -webkit-overflow-scrolling: touch;
+    -webkit-overflow-scrolling:
+        touch;
 
-    touch-action: pan-x;
+    touch-action:
+        pan-x;
 
-    overscroll-behavior-x: contain;
+    overscroll-behavior-x:
+        contain;
 
-    scrollbar-width: none;
+    scrollbar-width:
+        none;
 }
 
+
 .game-carousel::-webkit-scrollbar {
+
     display: none;
 }
 
@@ -477,24 +617,33 @@ img {
 
 .game-card {
 
-    flex: 0 0 78vw;
+    flex:
+        0 0 78vw;
 
-    max-width: 315px;
+    max-width:
+        315px;
 
-    height: 415px;
+    height:
+        410px;
 
-    border-radius: 32px;
+    border-radius:
+        32px;
 
-    position: relative;
+    position:
+        relative;
 
-    overflow: hidden;
+    overflow:
+        hidden;
 
-    scroll-snap-align: center;
+    scroll-snap-align:
+        center;
 
-    scroll-snap-stop: always;
+    scroll-snap-stop:
+        always;
 
     box-shadow:
-        0 12px 28px rgba(25,25,45,.07);
+        0 12px 28px
+        rgba(25,25,45,.07);
 
     transition:
         transform .25s ease,
@@ -503,35 +652,54 @@ img {
 
 
 .game-card.active {
-    opacity: 1;
-    transform: scale(1);
+
+    opacity:
+        1;
+
+    transform:
+        scale(1);
 }
 
 
 .game-card:not(.active) {
-    opacity: .72;
-    transform: scale(.96);
+
+    opacity:
+        .72;
+
+    transform:
+        scale(.96);
 }
 
 
 /* =====================================================
-   CARD BACKGROUNDS
+   CARD COLORS
 ===================================================== */
 
 .game-card.mint {
-    background: var(--mint);
+
+    background:
+        var(--mint);
 }
+
 
 .game-card.pink {
-    background: var(--pink);
+
+    background:
+        var(--pink);
 }
+
 
 .game-card.blue {
-    background: var(--blue);
+
+    background:
+        var(--blue);
 }
 
+
 .game-card.purple {
-    background: var(--purple);
+
+    background:
+        var(--purple);
 }
 
 
@@ -540,35 +708,56 @@ img {
 ===================================================== */
 
 .card-circle {
-    position: absolute;
 
-    border-radius: 50%;
+    position:
+        absolute;
 
-    pointer-events: none;
+    border-radius:
+        50%;
 
-    opacity: .22;
+    pointer-events:
+        none;
+
+    opacity:
+        .22;
 }
 
 
 .card-circle.one {
-    width: 230px;
-    height: 230px;
 
-    right: -65px;
-    top: -70px;
+    width:
+        230px;
 
-    background: white;
+    height:
+        230px;
+
+    right:
+        -65px;
+
+    top:
+        -70px;
+
+    background:
+        white;
 }
 
 
 .card-circle.two {
-    width: 170px;
-    height: 170px;
 
-    left: -85px;
-    bottom: -80px;
+    width:
+        170px;
 
-    background: white;
+    height:
+        170px;
+
+    left:
+        -85px;
+
+    bottom:
+        -80px;
+
+    background:
+        white;
 }
 
 
@@ -577,88 +766,131 @@ img {
 ===================================================== */
 
 .card-content {
-    position: relative;
 
-    z-index: 3;
+    position:
+        relative;
 
-    height: 100%;
+    z-index:
+        3;
 
-    padding: 32px;
+    height:
+        100%;
+
+    padding:
+        30px;
 }
 
 
 .card-tag {
-    display: inline-flex;
 
-    align-items: center;
-    justify-content: center;
+    display:
+        inline-flex;
 
-    min-height: 43px;
+    align-items:
+        center;
 
-    padding: 0 17px;
+    justify-content:
+        center;
 
-    border-radius: 50px;
+    min-height:
+        43px;
 
-    background: rgba(255,255,255,.82);
+    padding:
+        0 17px;
 
-    color: #28283a;
+    border-radius:
+        50px;
 
-    font-size: 13px;
+    background:
+        rgba(255,255,255,.82);
 
-    font-weight: 800;
+    color:
+        #28283a;
 
-    margin-bottom: 22px;
+    font-size:
+        13px;
+
+    font-weight:
+        800;
+
+    margin-bottom:
+        22px;
 }
 
 
 .card-title {
-    font-family: "Baloo 2", sans-serif;
 
-    font-size: 46px;
+    font-family:
+        "Baloo 2",
+        sans-serif;
 
-    line-height: .91;
+    font-size:
+        44px;
 
-    font-weight: 800;
+    line-height:
+        .91;
 
-    letter-spacing: -1.5px;
+    font-weight:
+        800;
 
-    max-width: 230px;
+    letter-spacing:
+        -1.5px;
 
-    margin-bottom: 18px;
+    max-width:
+        230px;
+
+    margin-bottom:
+        18px;
 }
 
 
 .card-description {
-    max-width: 225px;
 
-    color: rgba(25,25,45,.68);
+    max-width:
+        225px;
 
-    font-size: 16px;
+    color:
+        rgba(25,25,45,.68);
 
-    line-height: 1.4;
+    font-size:
+        16px;
+
+    line-height:
+        1.4;
 }
 
 
 /* =====================================================
-   CARD ICON
+   CARD CHARACTER
 ===================================================== */
 
 .card-character {
-    position: absolute;
 
-    right: 23px;
-    bottom: 12px;
+    position:
+        absolute;
 
-    width: 165px;
-    height: 165px;
+    right:
+        18px;
 
-    object-fit: contain;
+    bottom:
+        10px;
 
-    z-index: 4;
+    width:
+        150px;
+
+    height:
+        150px;
+
+    object-fit:
+        contain;
+
+    z-index:
+        4;
 
     filter:
         drop-shadow(
-            0 10px 12px rgba(25,25,45,.10)
+            0 10px 12px
+            rgba(25,25,45,.10)
         );
 }
 
@@ -668,26 +900,45 @@ img {
 ===================================================== */
 
 .card-number {
-    position: absolute;
 
-    right: 24px;
-    top: 26px;
+    position:
+        absolute;
 
-    width: 38px;
-    height: 38px;
+    right:
+        24px;
 
-    border-radius: 50%;
+    top:
+        26px;
 
-    background: rgba(255,255,255,.65);
+    width:
+        38px;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height:
+        38px;
 
-    font-size: 13px;
-    font-weight: 800;
+    border-radius:
+        50%;
 
-    color: rgba(25,25,45,.65);
+    background:
+        rgba(255,255,255,.65);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        13px;
+
+    font-weight:
+        800;
+
+    color:
+        rgba(25,25,45,.65);
 }
 
 
@@ -697,34 +948,51 @@ img {
 
 .carousel-dots {
 
-    width: 100%;
+    width:
+        100%;
 
-    display: flex;
+    display:
+        flex;
 
-    justify-content: center;
-    align-items: center;
+    justify-content:
+        center;
 
-    gap: 7px;
+    align-items:
+        center;
 
-    margin-top: 11px;
-    margin-bottom: 17px;
+    gap:
+        7px;
 
-    min-height: 14px;
+    margin-top:
+        9px;
 
-    position: relative;
+    margin-bottom:
+        16px;
 
-    z-index: 10;
+    min-height:
+        14px;
+
+    position:
+        relative;
+
+    z-index:
+        10;
 }
 
 
 .dot {
 
-    width: 9px;
-    height: 9px;
+    width:
+        9px;
 
-    border-radius: 50%;
+    height:
+        9px;
 
-    background: #dedede;
+    border-radius:
+        50%;
+
+    background:
+        #dedede;
 
     transition:
         width .25s ease,
@@ -734,11 +1002,14 @@ img {
 
 .dot.active {
 
-    width: 34px;
+    width:
+        34px;
 
-    border-radius: 20px;
+    border-radius:
+        20px;
 
-    background: var(--ink);
+    background:
+        var(--ink);
 }
 
 
@@ -748,231 +1019,328 @@ img {
 
 .play-area {
 
-    width: 100%;
+    width:
+        100%;
 
-    display: flex;
+    display:
+        flex;
 
-    justify-content: center;
-    align-items: center;
+    justify-content:
+        center;
+
+    align-items:
+        center;
 
     padding:
         0
-        32px
+        30px
         30px;
 
-    position: relative;
+    position:
+        relative;
 
-    z-index: 30;
+    z-index:
+        30;
 }
 
 
 .play-btn {
 
-    width: 100%;
-    max-width: 340px;
+    width:
+        100%;
 
-    height: 57px;
+    max-width:
+        340px;
 
-    border: none;
+    height:
+        57px;
 
-    border-radius: 20px;
+    border:
+        none;
 
-    background: var(--ink);
+    border-radius:
+        20px;
 
-    color: white;
+    background:
+        var(--ink);
 
-    display: flex;
+    color:
+        white;
 
-    align-items: center;
-    justify-content: center;
+    display:
+        flex;
 
-    gap: 11px;
+    align-items:
+        center;
 
-    font-size: 17px;
+    justify-content:
+        center;
 
-    font-weight: 800;
+    gap:
+        11px;
 
-    cursor: pointer;
+    font-size:
+        17px;
+
+    font-weight:
+        800;
+
+    cursor:
+        pointer;
 
     box-shadow:
         0 7px 0 #0d0d1b,
-        0 12px 24px rgba(25,25,45,.12);
+        0 12px 24px
+        rgba(25,25,45,.12);
 
-    position: relative;
+    position:
+        relative;
 
-    z-index: 50;
+    z-index:
+        50;
 
-    transition: .15s ease;
+    transition:
+        .15s ease;
 }
 
 
 .play-btn:active {
 
-    transform: translateY(5px);
+    transform:
+        translateY(5px);
 
     box-shadow:
         0 2px 0 #0d0d1b,
-        0 6px 12px rgba(25,25,45,.10);
+        0 6px 12px
+        rgba(25,25,45,.10);
 }
 
 
 .play-arrow {
 
-    width: 30px;
-    height: 30px;
+    width:
+        30px;
 
-    display: flex;
+    height:
+        30px;
 
-    align-items: center;
-    justify-content: center;
+    display:
+        flex;
 
-    border-radius: 50%;
+    align-items:
+        center;
 
-    background: var(--yellow);
+    justify-content:
+        center;
 
-    color: var(--ink);
+    border-radius:
+        50%;
 
-    font-size: 17px;
+    background:
+        var(--yellow);
 
-    font-weight: 900;
+    color:
+        var(--ink);
+
+    font-size:
+        17px;
+
+    font-weight:
+        900;
 }
 
 
 /* =====================================================
-   QUIZ SCREEN
+   QUIZ
 ===================================================== */
 
 #quiz {
 
-    min-height: 100dvh;
+    min-height:
+        100dvh;
 
     padding:
         30px
         30px
-        calc(35px + env(safe-area-inset-bottom));
+        calc(
+            35px +
+            env(safe-area-inset-bottom)
+        );
 
-    background: var(--cream);
+    background:
+        var(--cream);
 
-    overflow-y: auto;
+    overflow-y:
+        auto;
 }
 
 
 .quiz-top {
 
-    display: flex;
+    display:
+        flex;
 
-    align-items: center;
+    align-items:
+        center;
 
-    justify-content: space-between;
+    justify-content:
+        space-between;
 
-    margin-bottom: 35px;
+    margin-bottom:
+        35px;
 }
 
 
 .quiz-back {
 
-    width: 48px;
-    height: 48px;
+    width:
+        48px;
 
-    border: none;
+    height:
+        48px;
 
-    border-radius: 50%;
+    border:
+        none;
 
-    background: white;
+    border-radius:
+        50%;
 
-    box-shadow: var(--shadow);
+    background:
+        white;
 
-    font-size: 23px;
+    box-shadow:
+        var(--shadow);
 
-    cursor: pointer;
+    font-size:
+        23px;
+
+    cursor:
+        pointer;
 }
 
 
 .quiz-count {
 
-    padding: 10px 16px;
+    padding:
+        10px 16px;
 
-    border-radius: 50px;
+    border-radius:
+        50px;
 
-    background: var(--yellow-light);
+    background:
+        var(--yellow-light);
 
-    font-size: 13px;
+    font-size:
+        13px;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    color: #97602d;
+    color:
+        #97602d;
 }
 
 
 .quiz-score {
 
-    padding: 10px 16px;
+    padding:
+        10px 16px;
 
-    border-radius: 50px;
+    border-radius:
+        50px;
 
-    background: white;
+    background:
+        white;
 
-    font-size: 13px;
+    font-size:
+        13px;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    box-shadow: var(--shadow);
+    box-shadow:
+        var(--shadow);
 }
 
 
 .quiz-title {
 
-    font-family: "Baloo 2", sans-serif;
+    font-family:
+        "Baloo 2",
+        sans-serif;
 
-    font-size: 38px;
+    font-size:
+        38px;
 
-    line-height: 1;
+    line-height:
+        1;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    margin-bottom: 12px;
+    margin-bottom:
+        12px;
 }
 
 
 .quiz-question {
 
-    font-size: 20px;
+    font-size:
+        20px;
 
-    line-height: 1.4;
+    line-height:
+        1.4;
 
-    font-weight: 700;
+    font-weight:
+        700;
 
-    margin-bottom: 28px;
+    margin-bottom:
+        28px;
 }
 
 
+/* =====================================================
+   PROGRESS
+===================================================== */
+
 .progress {
 
-    width: 100%;
+    width:
+        100%;
 
-    height: 8px;
+    height:
+        8px;
 
-    border-radius: 20px;
+    border-radius:
+        20px;
 
-    background: #ececf0;
+    background:
+        #ececf0;
 
-    overflow: hidden;
+    overflow:
+        hidden;
 
-    margin-bottom: 28px;
+    margin-bottom:
+        28px;
 }
 
 
 .progress-bar {
 
-    height: 100%;
+    height:
+        100%;
 
-    width: 33.33%;
+    width:
+        33.33%;
 
-    background: var(--yellow);
+    background:
+        var(--yellow);
 
-    border-radius: inherit;
+    border-radius:
+        inherit;
 
-    transition: width .3s ease;
+    transition:
+        width .3s ease;
 }
 
 
@@ -982,96 +1350,129 @@ img {
 
 .answers {
 
-    display: flex;
+    display:
+        flex;
 
-    flex-direction: column;
+    flex-direction:
+        column;
 
-    gap: 12px;
+    gap:
+        12px;
 }
 
 
 .answer {
 
-    width: 100%;
+    width:
+        100%;
 
-    min-height: 61px;
+    min-height:
+        61px;
 
-    padding: 14px 18px;
+    padding:
+        14px 18px;
 
-    border: 2px solid transparent;
+    border:
+        2px solid transparent;
 
-    border-radius: 19px;
+    border-radius:
+        19px;
 
-    background: white;
+    background:
+        white;
 
-    color: var(--ink);
+    color:
+        var(--ink);
 
-    text-align: left;
+    text-align:
+        left;
 
-    font-size: 16px;
+    font-size:
+        16px;
 
-    font-weight: 700;
+    font-weight:
+        700;
 
-    cursor: pointer;
+    cursor:
+        pointer;
 
     box-shadow:
-        0 7px 18px rgba(25,25,45,.05);
+        0 7px 18px
+        rgba(25,25,45,.05);
 
-    transition: .2s ease;
+    transition:
+        .2s ease;
 }
 
 
 .answer.selected {
 
-    border-color: var(--ink);
+    border-color:
+        var(--ink);
 
-    background: var(--yellow-light);
+    background:
+        var(--yellow-light);
 
-    transform: translateY(-2px);
+    transform:
+        translateY(-2px);
 }
 
 
 .answer.correct {
 
-    background: #c7f0df;
+    background:
+        #c7f0df;
 
-    border-color: #78caa6;
+    border-color:
+        #78caa6;
 }
 
 
 .answer.wrong {
 
-    background: #ffd0d9;
+    background:
+        #ffd0d9;
 
-    border-color: #ef8ca0;
+    border-color:
+        #ef8ca0;
 }
 
 
 /* =====================================================
-   NEXT BUTTON
+   NEXT
 ===================================================== */
 
 .next-btn {
 
-    width: 100%;
+    width:
+        100%;
 
-    height: 57px;
+    height:
+        57px;
 
-    margin-top: 25px;
+    margin-top:
+        25px;
 
-    border: none;
+    border:
+        none;
 
-    border-radius: 20px;
+    border-radius:
+        20px;
 
-    background: var(--ink);
+    background:
+        var(--ink);
 
-    color: white;
+    color:
+        white;
 
-    font-size: 17px;
+    font-size:
+        17px;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    cursor: pointer;
+    cursor:
+        pointer;
 
     box-shadow:
         0 7px 0 #0d0d1b;
@@ -1084,131 +1485,174 @@ img {
 
 #result {
 
-    min-height: 100dvh;
+    min-height:
+        100dvh;
 
-    display: flex;
+    display:
+        flex;
 
-    align-items: center;
+    align-items:
+        center;
 
-    justify-content: center;
+    justify-content:
+        center;
 
     padding:
-        30px
-        30px
-        calc(30px + env(safe-area-inset-bottom));
+        30px;
 
     background:
+
         radial-gradient(
             circle at 20% 15%,
             #fff1a9 0,
             transparent 30%
         ),
+
         radial-gradient(
             circle at 85% 85%,
             #ffd2e6 0,
             transparent 30%
         ),
+
         var(--cream);
 }
 
 
 .result-box {
 
-    width: 100%;
+    width:
+        100%;
 
-    max-width: 350px;
+    max-width:
+        350px;
 
-    text-align: center;
+    text-align:
+        center;
 }
 
 
 .result-icon {
 
-    width: 120px;
-    height: 120px;
+    width:
+        120px;
 
-    object-fit: contain;
+    height:
+        120px;
 
-    margin: 0 auto 20px;
+    object-fit:
+        contain;
+
+    margin:
+        0 auto 20px;
 
     filter:
         drop-shadow(
-            0 10px 14px rgba(25,25,45,.10)
+            0 10px 14px
+            rgba(25,25,45,.10)
         );
 }
 
 
 .result-small {
 
-    color: #9b642e;
+    color:
+        #9b642e;
 
-    font-size: 13px;
+    font-size:
+        13px;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    margin-bottom: 10px;
+    margin-bottom:
+        10px;
 }
 
 
 .result-title {
 
-    font-family: "Baloo 2", sans-serif;
+    font-family:
+        "Baloo 2",
+        sans-serif;
 
-    font-size: 47px;
+    font-size:
+        47px;
 
-    line-height: .95;
+    line-height:
+        .95;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    margin-bottom: 13px;
+    margin-bottom:
+        13px;
 }
 
 
 .result-score {
 
-    font-family: "Baloo 2", sans-serif;
+    font-family:
+        "Baloo 2",
+        sans-serif;
 
-    font-size: 60px;
+    font-size:
+        60px;
 
-    line-height: 1;
+    line-height:
+        1;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    margin-bottom: 13px;
+    margin-bottom:
+        13px;
 }
 
 
 .result-text {
 
-    color: var(--text);
+    color:
+        var(--text);
 
-    font-size: 16px;
+    font-size:
+        16px;
 
-    line-height: 1.5;
+    line-height:
+        1.5;
 
-    margin-bottom: 28px;
+    margin-bottom:
+        28px;
 }
 
 
 .result-btn {
 
-    width: 100%;
+    width:
+        100%;
 
-    height: 57px;
+    height:
+        57px;
 
-    border: none;
+    border:
+        none;
 
-    border-radius: 20px;
+    border-radius:
+        20px;
 
-    background: var(--ink);
+    background:
+        var(--ink);
 
-    color: white;
+    color:
+        white;
 
-    font-size: 17px;
+    font-size:
+        17px;
 
-    font-weight: 800;
+    font-weight:
+        800;
 
-    cursor: pointer;
+    cursor:
+        pointer;
 
     box-shadow:
         0 7px 0 #0d0d1b;
@@ -1221,16 +1665,23 @@ img {
 
 .confetti {
 
-    position: fixed;
+    position:
+        fixed;
 
-    width: 8px;
-    height: 12px;
+    width:
+        8px;
 
-    top: -20px;
+    height:
+        12px;
 
-    z-index: 100;
+    top:
+        -20px;
 
-    pointer-events: none;
+    z-index:
+        10000;
+
+    pointer-events:
+        none;
 
     animation:
         fall linear forwards;
@@ -1240,11 +1691,13 @@ img {
 @keyframes fall {
 
     to {
+
         transform:
             translateY(110vh)
             rotate(500deg);
 
-        opacity: 0;
+        opacity:
+            0;
     }
 }
 
@@ -1256,208 +1709,304 @@ img {
 @media (max-width: 600px) {
 
     .phone {
-        max-width: 430px;
+
+        max-width:
+            430px;
     }
 
 
     #home {
 
         padding-top:
-            max(25px, env(safe-area-inset-top));
+            max(
+                25px,
+                env(safe-area-inset-top)
+            );
 
         padding-bottom:
-            calc(30px + env(safe-area-inset-bottom));
+            calc(
+                30px +
+                env(safe-area-inset-bottom)
+            );
     }
 
 
     .home-topbar {
 
-        padding: 0 32px;
+        padding:
+            0 32px;
 
-        margin-bottom: 35px;
+        margin-bottom:
+            35px;
     }
 
 
     .back-btn {
 
-        width: 56px;
-        height: 56px;
+        width:
+            56px;
+
+        height:
+            56px;
     }
 
 
     .game-label {
 
-        min-height: 54px;
+        min-height:
+            54px;
 
-        padding: 0 18px;
+        padding:
+            0 18px;
 
-        font-size: 15px;
+        font-size:
+            15px;
     }
 
 
     .home-hero {
 
-        padding: 0 41px;
+        padding:
+            0 41px;
 
-        margin-bottom: 25px;
+        margin-bottom:
+            25px;
     }
 
 
     .hero-title {
 
-        font-size: 49px;
+        font-size:
+            49px;
     }
 
 
     .hero-subtitle {
 
-        font-size: 16px;
+        font-size:
+            16px;
     }
 
 
     .game-carousel {
 
-        padding-left: 44px;
-        padding-right: 44px;
+        padding-left:
+            44px;
 
-        gap: 17px;
+        padding-right:
+            44px;
+
+        gap:
+            17px;
     }
 
 
     .game-card {
 
-        flex-basis: 78vw;
+        flex-basis:
+            78vw;
 
-        height: 410px;
+        height:
+            410px;
 
-        border-radius: 31px;
+        border-radius:
+            31px;
     }
 
 
     .card-content {
 
-        padding: 30px;
+        padding:
+            30px;
     }
 
 
     .card-title {
 
-        font-size: 43px;
+        font-size:
+            43px;
     }
 
 
     .card-character {
 
-        width: 150px;
-        height: 150px;
+        width:
+            150px;
 
-        right: 18px;
-        bottom: 10px;
-    }
+        height:
+            150px;
 
+        right:
+            18px;
 
-    .carousel-dots {
-
-        margin-top: 9px;
-
-        margin-bottom: 16px;
+        bottom:
+            10px;
     }
 
 
     .play-area {
 
-        padding-left: 30px;
-        padding-right: 30px;
+        padding-left:
+            30px;
+
+        padding-right:
+            30px;
 
         padding-bottom:
-            calc(28px + env(safe-area-inset-bottom));
+            calc(
+                28px +
+                env(safe-area-inset-bottom)
+            );
     }
 
 
     .play-btn {
 
-        height: 57px;
+        height:
+            57px;
 
-        max-width: 340px;
+        max-width:
+            340px;
+    }
+
+
+    .music-btn {
+
+        right:
+            14px;
+
+        top:
+            14px;
+
+        width:
+            43px;
+
+        height:
+            43px;
     }
 }
 
 
 /* =====================================================
-   VERY SMALL PHONES
+   SMALL PHONE
 ===================================================== */
 
 @media (max-width: 380px) {
 
     .home-topbar {
 
-        padding: 0 23px;
+        padding:
+            0 23px;
     }
 
 
     .home-hero {
 
-        padding: 0 28px;
+        padding:
+            0 28px;
     }
 
 
     .hero-title {
 
-        font-size: 43px;
+        font-size:
+            43px;
     }
 
 
     .hero-subtitle {
 
-        font-size: 15px;
+        font-size:
+            15px;
     }
 
 
     .game-carousel {
 
-        padding-left: 28px;
-        padding-right: 28px;
+        padding-left:
+            28px;
+
+        padding-right:
+            28px;
     }
 
 
     .game-card {
 
-        flex-basis: 82vw;
+        flex-basis:
+            82vw;
 
-        height: 390px;
+        height:
+            390px;
     }
 
 
     .card-title {
 
-        font-size: 39px;
+        font-size:
+            39px;
     }
 
 
     .card-character {
 
-        width: 135px;
-        height: 135px;
+        width:
+            135px;
+
+        height:
+            135px;
     }
 
 
     .play-area {
 
-        padding-left: 24px;
-        padding-right: 24px;
+        padding-left:
+            24px;
+
+        padding-right:
+            24px;
     }
 }
 
 </style>
+
 </head>
 
 
 <body>
 
 
+<!-- =====================================================
+     BACKGROUND MUSIC
+===================================================== -->
+
+<audio
+    id="bgMusic"
+    src="music.mp3"
+    loop
+    preload="auto">
+</audio>
+
+
 <div class="app">
 
 <div class="phone">
+
+
+<!-- =====================================================
+     MUSIC BUTTON
+===================================================== -->
+
+<button
+    id="musicBtn"
+    class="music-btn"
+    type="button"
+    aria-label="Musik">
+
+    🔊
+
+</button>
+
 
 
 <!-- =====================================================
@@ -1468,42 +2017,59 @@ img {
     class="screen"
     id="welcome">
 
+
     <div class="welcome-box">
+
 
         <img
             src="icon.webp"
             class="welcome-icon"
             alt="Couple Game">
 
+
         <div class="welcome-label">
+
             💛 COUPLE GAME
+
         </div>
 
+
         <h1 class="welcome-title">
+
             Let's play<br>
             together!
+
         </h1>
 
+
         <p class="welcome-text">
-            Game kecil buat kalian yang lagi LDR atau cuma lagi gabut berdua.
+
+            Game kecil buat kalian
+            yang lagi LDR, lagi call-an,
+            atau cuma lagi gabut berdua.
+
         </p>
+
 
         <button
             class="start-btn"
-            id="startBtn">
+            id="startBtn"
+            type="button">
 
             Mulai main →
 
         </button>
 
+
     </div>
+
 
 </section>
 
 
 
 <!-- =====================================================
-     HOME / CHOOSE GAME
+     HOME
 ===================================================== -->
 
 <section
@@ -1511,9 +2077,11 @@ img {
     id="home"
     style="display:none;">
 
+
     <!-- TOP BAR -->
 
     <div class="home-topbar">
+
 
         <button
             class="back-btn"
@@ -1533,6 +2101,7 @@ img {
 
     <div class="home-hero">
 
+
         <div class="hero-badge">
 
             LET'S PLAY TOGETHER
@@ -1550,19 +2119,20 @@ img {
 
         <p class="hero-subtitle">
 
-            Swipe card untuk lihat game lainnya 👀
+            Swipe card untuk lihat
+            game lainnya 👀
 
         </p>
+
 
     </div>
 
 
 
-    <!-- =================================================
-         CAROUSEL
-    ================================================= -->
+    <!-- CAROUSEL -->
 
     <div class="carousel-wrapper">
+
 
         <div
             class="game-carousel"
@@ -1576,37 +2146,58 @@ img {
                 data-game="quiz"
                 data-index="0">
 
-                <div class="card-circle one"></div>
-                <div class="card-circle two"></div>
+
+                <div
+                    class="card-circle one">
+                </div>
+
+
+                <div
+                    class="card-circle two">
+                </div>
+
 
                 <div class="card-content">
 
+
                     <div class="card-tag">
+
                         FAVORITE
+
                     </div>
 
+
                     <h2 class="card-title">
+
                         Couple<br>
                         Quiz
+
                     </h2>
 
+
                     <p class="card-description">
+
                         Seberapa kenal kamu
                         sama pasanganmu?
+
                     </p>
+
 
                 </div>
 
 
                 <div class="card-number">
+
                     01
+
                 </div>
 
 
                 <img
-                    src="icon1.webp"
+                    src="icon.webp"
                     class="card-character"
                     alt="Couple Quiz">
+
 
             </article>
 
@@ -1619,37 +2210,58 @@ img {
                 data-game="thisorthat"
                 data-index="1">
 
-                <div class="card-circle one"></div>
-                <div class="card-circle two"></div>
+
+                <div
+                    class="card-circle one">
+                </div>
+
+
+                <div
+                    class="card-circle two">
+                </div>
+
 
                 <div class="card-content">
 
+
                     <div class="card-tag">
+
                         QUICK GAME
+
                     </div>
 
+
                     <h2 class="card-title">
+
                         This<br>
                         or That
+
                     </h2>
 
+
                     <p class="card-description">
+
                         Pilih salah satu.
                         Jangan lama-lama mikir 😭
+
                     </p>
+
 
                 </div>
 
 
                 <div class="card-number">
+
                     02
+
                 </div>
 
 
                 <img
-                    src="icon2.webp"
+                    src="icon.webp"
                     class="card-character"
                     alt="This or That">
+
 
             </article>
 
@@ -1662,37 +2274,58 @@ img {
                 data-game="who"
                 data-index="2">
 
-                <div class="card-circle one"></div>
-                <div class="card-circle two"></div>
+
+                <div
+                    class="card-circle one">
+                </div>
+
+
+                <div
+                    class="card-circle two">
+                </div>
+
 
                 <div class="card-content">
 
+
                     <div class="card-tag">
+
                         WHO IS MORE?
+
                     </div>
 
+
                     <h2 class="card-title">
+
                         Who<br>
                         Is More?
+
                     </h2>
 
+
                     <p class="card-description">
+
                         Tebak siapa yang
                         paling sering begitu.
+
                     </p>
+
 
                 </div>
 
 
                 <div class="card-number">
+
                     03
+
                 </div>
 
 
                 <img
-                    src="icon3.webp"
+                    src="icon.webp"
                     class="card-character"
                     alt="Who Is More">
+
 
             </article>
 
@@ -1705,37 +2338,58 @@ img {
                 data-game="truth"
                 data-index="3">
 
-                <div class="card-circle one"></div>
-                <div class="card-circle two"></div>
+
+                <div
+                    class="card-circle one">
+                </div>
+
+
+                <div
+                    class="card-circle two">
+                </div>
+
 
                 <div class="card-content">
 
+
                     <div class="card-tag">
+
                         BRAVE MODE
+
                     </div>
 
+
                     <h2 class="card-title">
+
                         Truth<br>
                         or Dare
+
                     </h2>
 
+
                     <p class="card-description">
+
                         Berani jawab jujur
                         atau ambil tantangan?
+
                     </p>
+
 
                 </div>
 
 
                 <div class="card-number">
+
                     04
+
                 </div>
 
 
                 <img
-                    src="icon4.webp"
+                    src="icon.webp"
                     class="card-character"
                     alt="Truth or Dare">
+
 
             </article>
 
@@ -1744,47 +2398,59 @@ img {
 
 
 
-        <!-- =================================================
-             DOTS
-        ================================================= -->
+        <!-- DOTS -->
 
         <div
             class="carousel-dots"
             id="carouselDots">
 
+
             <span class="dot active"></span>
+
             <span class="dot"></span>
+
             <span class="dot"></span>
+
             <span class="dot"></span>
+
 
         </div>
 
 
 
-        <!-- =================================================
-             PLAY BUTTON
-        ================================================= -->
+        <!-- PLAY -->
 
         <div class="play-area">
+
 
             <button
                 class="play-btn"
                 id="playBtn"
                 type="button">
 
+
                 <span id="playText">
+
                     Play Couple Quiz
+
                 </span>
 
+
                 <span class="play-arrow">
+
                     →
+
                 </span>
+
 
             </button>
 
+
         </div>
 
+
     </div>
+
 
 </section>
 
@@ -1801,6 +2467,7 @@ img {
 
 
     <div class="quiz-top">
+
 
         <button
             class="quiz-back"
@@ -1829,23 +2496,30 @@ img {
 
         </div>
 
+
     </div>
 
 
 
     <h1 class="quiz-title">
+
         Couple Quiz
+
     </h1>
 
 
+
     <div class="progress">
+
 
         <div
             class="progress-bar"
             id="progressBar">
         </div>
 
+
     </div>
+
 
 
     <p
@@ -1858,10 +2532,12 @@ img {
     </p>
 
 
+
     <div
         class="answers"
         id="answers">
     </div>
+
 
 
     <button
@@ -1872,6 +2548,7 @@ img {
         Pilih jawaban dulu
 
     </button>
+
 
 </section>
 
@@ -1886,7 +2563,9 @@ img {
     id="result"
     style="display:none;">
 
+
     <div class="result-box">
+
 
         <img
             src="icon.webp"
@@ -1895,13 +2574,17 @@ img {
 
 
         <div class="result-small">
+
             QUIZ SELESAI ✨
+
         </div>
 
 
         <h1 class="result-title">
+
             Lumayan kenal
             nih! 😆
+
         </h1>
 
 
@@ -1915,9 +2598,11 @@ img {
 
 
         <p class="result-text">
+
             Yang penting bukan cuma
             jawabannya benar, tapi
             kalian seru-seruan bareng.
+
         </p>
 
 
@@ -1930,12 +2615,15 @@ img {
 
         </button>
 
+
     </div>
+
 
 </section>
 
 
 </div>
+
 </div>
 
 
@@ -1943,7 +2631,7 @@ img {
 <script>
 
 /* =====================================================
-   ELEMENTS
+   ELEMENT
 ===================================================== */
 
 const welcome =
@@ -1976,10 +2664,20 @@ const carousel =
     document.getElementById("gameCarousel");
 
 const cards =
-    [...document.querySelectorAll(".game-card")];
+    [
+        ...document.querySelectorAll(
+            ".game-card"
+        )
+    ];
+
 
 const dots =
-    [...document.querySelectorAll(".dot")];
+    [
+        ...document.querySelectorAll(
+            ".dot"
+        )
+    ];
+
 
 const playBtn =
     document.getElementById("playBtn");
@@ -2011,54 +2709,196 @@ const resultScore =
 
 
 /* =====================================================
+   MUSIC
+===================================================== */
+
+const bgMusic =
+    document.getElementById("bgMusic");
+
+const musicBtn =
+    document.getElementById("musicBtn");
+
+
+let musicPlaying =
+    false;
+
+
+/* =====================================================
+   START MUSIC
+===================================================== */
+
+function startMusic() {
+
+    bgMusic.volume =
+        0.45;
+
+
+    const playPromise =
+        bgMusic.play();
+
+
+    if (
+        playPromise !== undefined
+    ) {
+
+        playPromise
+            .then(() => {
+
+                musicPlaying =
+                    true;
+
+                musicBtn.textContent =
+                    "🔊";
+
+            })
+            .catch(() => {
+
+                musicPlaying =
+                    false;
+
+                musicBtn.textContent =
+                    "🔇";
+
+            });
+
+    }
+
+}
+
+
+/* =====================================================
+   MUSIC TOGGLE
+===================================================== */
+
+musicBtn.addEventListener(
+    "click",
+    () => {
+
+
+        if (
+            musicPlaying
+        ) {
+
+            bgMusic.pause();
+
+            musicPlaying =
+                false;
+
+            musicBtn.textContent =
+                "🔇";
+
+
+        } else {
+
+            bgMusic.volume =
+                0.45;
+
+
+            bgMusic.play()
+                .then(() => {
+
+                    musicPlaying =
+                        true;
+
+                    musicBtn.textContent =
+                        "🔊";
+
+                })
+                .catch(() => {
+
+                    musicPlaying =
+                        false;
+
+                });
+
+        }
+
+    }
+);
+
+
+/* =====================================================
    GAME DATA
 ===================================================== */
 
 const games = {
 
+
     quiz: {
 
-        title: "Couple Quiz",
+        title:
+            "Couple Quiz",
+
 
         questions: [
 
+
             {
+
                 question:
                     "Kalau lagi lapar, aku paling mungkin pilih...",
 
+
                 answers: [
+
                     "Mie ayam 🍜",
+
                     "Nasi goreng 🍳",
+
                     "Pizza 🍕"
+
                 ],
 
-                correct: 0
+
+                correct:
+                    0
+
             },
 
+
             {
+
                 question:
                     "Kalau aku lagi bad mood, biasanya aku lebih butuh...",
 
+
                 answers: [
+
                     "Diajak ngobrol 💬",
+
                     "Dikasih waktu sendiri 🌙",
+
                     "Diajak makan 🍜"
+
                 ],
 
-                correct: 0
+
+                correct:
+                    0
+
             },
 
+
             {
+
                 question:
                     "Kalau kita lagi LDR dan aku tiba-tiba bilang 'kangen'...",
 
+
                 answers: [
+
                     "Langsung call 📞",
+
                     "Balas 'sabar ya' 😭",
+
                     "Kirim foto random 📸"
+
                 ],
 
-                correct: 0
+
+                correct:
+                    0
+
             }
 
         ]
@@ -2068,47 +2908,79 @@ const games = {
 
     thisorthat: {
 
-        title: "This or That",
+        title:
+            "This or That",
+
 
         questions: [
 
+
             {
+
                 question:
                     "Kalau lagi kangen, pilih...",
 
+
                 answers: [
+
                     "Video call 📱",
+
                     "Chat panjang 💬",
+
                     "Kirim foto 🫶"
+
                 ],
 
-                correct: 0
+
+                correct:
+                    0
+
             },
 
+
             {
+
                 question:
                     "Kalau ketemu nanti, pilih...",
 
+
                 answers: [
+
                     "Makan bareng 🍜",
+
                     "Jalan-jalan 🚗",
+
                     "Nonton bareng 🎬"
+
                 ],
 
-                correct: 0
+
+                correct:
+                    0
+
             },
 
+
             {
+
                 question:
                     "Saat LDR, paling enak...",
 
+
                 answers: [
+
                     "Call malam 🌙",
+
                     "Chat seharian 💬",
+
                     "Main game bareng 🎮"
+
                 ],
 
-                correct: 2
+
+                correct:
+                    2
+
             }
 
         ]
@@ -2118,47 +2990,79 @@ const games = {
 
     who: {
 
-        title: "Who Is More?",
+        title:
+            "Who Is More?",
+
 
         questions: [
 
+
             {
+
                 question:
                     "Siapa yang lebih sering bilang 'aku kangen'?",
 
+
                 answers: [
+
                     "Aku 😭",
+
                     "Kamu 😭",
+
                     "Sama aja 🤝"
+
                 ],
 
-                correct: 1
+
+                correct:
+                    1
+
             },
 
+
             {
+
                 question:
                     "Siapa yang paling gampang ketiduran saat call?",
 
+
                 answers: [
+
                     "Aku 😴",
+
                     "Kamu 😴",
+
                     "Dua-duanya 😭"
+
                 ],
 
-                correct: 1
+
+                correct:
+                    1
+
             },
 
+
             {
+
                 question:
                     "Siapa yang lebih susah ngaku kalau kangen?",
 
+
                 answers: [
+
                     "Aku 😎",
+
                     "Kamu 😎",
+
                     "Dua-duanya"
+
                 ],
 
-                correct: 1
+
+                correct:
+                    1
+
             }
 
         ]
@@ -2168,47 +3072,79 @@ const games = {
 
     truth: {
 
-        title: "Truth or Dare",
+        title:
+            "Truth or Dare",
+
 
         questions: [
 
+
             {
+
                 question:
                     "Jujur, siapa yang lebih sering mulai chat duluan?",
 
+
                 answers: [
+
                     "Aku 🙋",
+
                     "Kamu 🙋",
+
                     "Tergantung 😭"
+
                 ],
 
-                correct: 0
+
+                correct:
+                    0
+
             },
 
+
             {
+
                 question:
                     "Kalau tiba-tiba bisa teleport, kamu bakal...",
 
+
                 answers: [
+
                     "Datang ke aku 🥹",
+
                     "Tidur dulu 😴",
+
                     "Makan dulu 🍜"
+
                 ],
 
-                correct: 0
+
+                correct:
+                    0
+
             },
 
+
             {
+
                 question:
                     "Kalau lagi kangen tapi gengsi, biasanya...",
 
+
                 answers: [
+
                     "Tetap chat",
+
                     "Nunggu dia dulu",
+
                     "Pura-pura biasa aja 😭"
+
                 ],
 
-                correct: 2
+
+                correct:
+                    2
+
             }
 
         ]
@@ -2241,19 +3177,38 @@ let selectedAnswer =
 
 function showScreen(screen) {
 
-    welcome.style.display = "none";
-    home.style.display = "none";
-    quiz.style.display = "none";
-    result.style.display = "none";
 
-    screen.style.display = "block";
+    welcome.style.display =
+        "none";
+
+    home.style.display =
+        "none";
+
+    quiz.style.display =
+        "none";
+
+    result.style.display =
+        "none";
+
+
+    screen.style.display =
+        "block";
+
 
     window.scrollTo({
-        top: 0,
-        behavior: "instant"
+
+        top:
+            0,
+
+        behavior:
+            "instant"
+
     });
 
-    screen.scrollTop = 0;
+
+    screen.scrollTop =
+        0;
+
 }
 
 
@@ -2265,7 +3220,16 @@ startBtn.addEventListener(
     "click",
     () => {
 
+
+        /* MUSIK LANGSUNG DIMULAI */
+
+        startMusic();
+
+
+        /* MASUK HOME */
+
         showScreen(home);
+
 
     }
 );
@@ -2286,7 +3250,7 @@ homeBack.addEventListener(
 
 
 /* =====================================================
-   QUIZ BACK
+   BACK QUIZ
 ===================================================== */
 
 quizBack.addEventListener(
@@ -2300,13 +3264,17 @@ quizBack.addEventListener(
 
 
 /* =====================================================
-   SELECT GAME
+   GAME SELECTION
 ===================================================== */
 
 function updateGameSelection(index) {
 
+
     cards.forEach(
-        (card, i) => {
+        (
+            card,
+            i
+        ) => {
 
             card.classList.toggle(
                 "active",
@@ -2318,7 +3286,10 @@ function updateGameSelection(index) {
 
 
     dots.forEach(
-        (dot, i) => {
+        (
+            dot,
+            i
+        ) => {
 
             dot.classList.toggle(
                 "active",
@@ -2330,9 +3301,13 @@ function updateGameSelection(index) {
 
 
     const game =
-        cards[index].dataset.game;
+        cards[index]
+            .dataset
+            .game;
 
-    selectedGame = game;
+
+    selectedGame =
+        game;
 
 
     const labels = {
@@ -2354,27 +3329,8 @@ function updateGameSelection(index) {
 
     playText.textContent =
         labels[game];
+
 }
-
-
-/* =====================================================
-   CARD CLICK
-===================================================== */
-
-cards.forEach(
-    (card, index) => {
-
-        card.addEventListener(
-            "click",
-            () => {
-
-                centerCard(index);
-
-            }
-        );
-
-    }
-);
 
 
 /* =====================================================
@@ -2383,24 +3339,66 @@ cards.forEach(
 
 function centerCard(index) {
 
+
     const card =
         cards[index];
 
+
     const left =
         card.offsetLeft -
-        (carousel.clientWidth / 2) +
-        (card.offsetWidth / 2);
+
+        (
+            carousel.clientWidth / 2
+        ) +
+
+        (
+            card.offsetWidth / 2
+        );
+
 
     carousel.scrollTo({
 
-        left: left,
+        left:
+            left,
 
-        behavior: "smooth"
+        behavior:
+            "smooth"
 
     });
 
-    updateGameSelection(index);
+
+    updateGameSelection(
+        index
+    );
+
 }
+
+
+/* =====================================================
+   CARD CLICK
+===================================================== */
+
+cards.forEach(
+    (
+        card,
+        index
+    ) => {
+
+
+        card.addEventListener(
+            "click",
+            () => {
+
+                centerCard(
+                    index
+                );
+
+            }
+        );
+
+
+    }
+);
 
 
 /* =====================================================
@@ -2414,7 +3412,11 @@ carousel.addEventListener(
     "scroll",
     () => {
 
-        clearTimeout(scrollTimer);
+
+        clearTimeout(
+            scrollTimer
+        );
+
 
         scrollTimer =
             setTimeout(
@@ -2422,9 +3424,11 @@ carousel.addEventListener(
                 80
             );
 
+
     },
     {
-        passive: true
+        passive:
+            true
     }
 );
 
@@ -2435,24 +3439,37 @@ carousel.addEventListener(
 
 function detectActiveCard() {
 
+
     const center =
         carousel.scrollLeft +
-        carousel.clientWidth / 2;
+
+        (
+            carousel.clientWidth / 2
+        );
 
 
     let nearestIndex =
         0;
+
 
     let nearestDistance =
         Infinity;
 
 
     cards.forEach(
-        (card, index) => {
+        (
+            card,
+            index
+        ) => {
+
 
             const cardCenter =
                 card.offsetLeft +
-                card.offsetWidth / 2;
+
+                (
+                    card.offsetWidth / 2
+                );
+
 
             const distance =
                 Math.abs(
@@ -2486,7 +3503,7 @@ function detectActiveCard() {
 
 
 /* =====================================================
-   PLAY BUTTON
+   PLAY
 ===================================================== */
 
 playBtn.addEventListener(
@@ -2505,13 +3522,21 @@ playBtn.addEventListener(
 
 function startGame() {
 
-    currentQuestion = 0;
 
-    score = 0;
+    currentQuestion =
+        0;
 
-    selectedAnswer = null;
+    score =
+        0;
 
-    showScreen(quiz);
+    selectedAnswer =
+        null;
+
+
+    showScreen(
+        quiz
+    );
+
 
     loadQuestion();
 
@@ -2524,11 +3549,17 @@ function startGame() {
 
 function loadQuestion() {
 
+
     const game =
-        games[selectedGame];
+        games[
+            selectedGame
+        ];
+
 
     const question =
-        game.questions[currentQuestion];
+        game.questions[
+            currentQuestion
+        ];
 
 
     quizCount.textContent =
@@ -2544,31 +3575,51 @@ function loadQuestion() {
 
 
     progressBar.style.width =
-        `${((currentQuestion + 1) / game.questions.length) * 100}%`;
+        `${
+            (
+                (
+                    currentQuestion + 1
+                )
+                /
+                game.questions.length
+            )
+            *
+            100
+        }%`;
 
 
-    answers.innerHTML = "";
+    answers.innerHTML =
+        "";
 
-    selectedAnswer = null;
 
+    selectedAnswer =
+        null;
 
-    nextBtn.disabled = false;
 
     nextBtn.textContent =
         "Pilih jawaban dulu";
 
 
     question.answers.forEach(
-        (answer, index) => {
+        (
+            answer,
+            index
+        ) => {
+
 
             const button =
-                document.createElement("button");
+                document.createElement(
+                    "button"
+                );
+
 
             button.className =
                 "answer";
 
+
             button.type =
                 "button";
+
 
             button.textContent =
                 answer;
@@ -2591,6 +3642,7 @@ function loadQuestion() {
                 button
             );
 
+
         }
     );
 
@@ -2606,10 +3658,13 @@ function selectAnswer(
     correct
 ) {
 
+
     if (
         selectedAnswer !== null
     ) {
+
         return;
+
     }
 
 
@@ -2618,48 +3673,65 @@ function selectAnswer(
 
 
     const answerButtons =
-        [...document.querySelectorAll(".answer")];
+        [
+            ...document.querySelectorAll(
+                ".answer"
+            )
+        ];
 
 
     answerButtons.forEach(
         button => {
 
-            button.disabled = true;
+            button.disabled =
+                true;
 
         }
     );
 
 
     answerButtons[index]
-        .classList.add("selected");
+        .classList
+        .add("selected");
 
 
     if (
         index === correct
     ) {
 
-        answerButtons[index]
-            .classList.add("correct");
 
-        score += 10;
+        answerButtons[index]
+            .classList
+            .add("correct");
+
+
+        score +=
+            10;
+
 
         quizScore.textContent =
             `💛 ${score}`;
 
+
     } else {
 
+
         answerButtons[index]
-            .classList.add("wrong");
+            .classList
+            .add("wrong");
+
 
         answerButtons[correct]
-            .classList.add("correct");
+            .classList
+            .add("correct");
 
     }
 
 
     if (
         currentQuestion <
-        games[selectedGame].questions.length - 1
+        games[selectedGame]
+            .questions.length - 1
     ) {
 
         nextBtn.textContent =
@@ -2676,12 +3748,13 @@ function selectAnswer(
 
 
 /* =====================================================
-   NEXT QUESTION
+   NEXT
 ===================================================== */
 
 nextBtn.addEventListener(
     "click",
     () => {
+
 
         if (
             selectedAnswer === null
@@ -2694,14 +3767,19 @@ nextBtn.addEventListener(
 
         if (
             currentQuestion <
-            games[selectedGame].questions.length - 1
+            games[selectedGame]
+                .questions.length - 1
         ) {
+
 
             currentQuestion++;
 
+
             loadQuestion();
 
+
         } else {
+
 
             showResult();
 
@@ -2717,7 +3795,10 @@ nextBtn.addEventListener(
 
 function showResult() {
 
-    showScreen(result);
+
+    showScreen(
+        result
+    );
 
 
     resultScore.textContent =
@@ -2737,22 +3818,33 @@ resultBtn.addEventListener(
     "click",
     () => {
 
-        showScreen(home);
+
+        showScreen(
+            home
+        );
+
 
         setTimeout(
             () => {
 
-                centerCard(
+
+                const index =
                     cards.findIndex(
                         card =>
                             card.dataset.game ===
                             selectedGame
-                    )
+                    );
+
+
+                centerCard(
+                    index
                 );
+
 
             },
             100
         );
+
 
     }
 );
@@ -2764,13 +3856,16 @@ resultBtn.addEventListener(
 
 function createConfetti() {
 
+
     const colors = [
+
         "#ffe067",
         "#ffb5d9",
         "#a9e4dc",
         "#b9dcfa",
         "#d6c6f3",
         "#ffb45d"
+
     ];
 
 
@@ -2780,8 +3875,11 @@ function createConfetti() {
         i++
     ) {
 
+
         const piece =
-            document.createElement("div");
+            document.createElement(
+                "div"
+            );
 
 
         piece.className =
@@ -2789,7 +3887,9 @@ function createConfetti() {
 
 
         piece.style.left =
-            Math.random() * 100 + "%";
+            Math.random() *
+            100 +
+            "%";
 
 
         piece.style.background =
@@ -2802,15 +3902,25 @@ function createConfetti() {
 
 
         piece.style.animationDuration =
-            (2 + Math.random() * 2) + "s";
+            (
+                2 +
+                Math.random() * 2
+            ) +
+            "s";
 
 
         piece.style.animationDelay =
-            Math.random() * .8 + "s";
+            (
+                Math.random() *
+                .8
+            ) +
+            "s";
 
 
         piece.style.transform =
-            `rotate(${Math.random() * 360}deg)`;
+            `rotate(
+                ${Math.random() * 360}deg
+            )`;
 
 
         document.body.appendChild(
@@ -2827,51 +3937,23 @@ function createConfetti() {
             4500
         );
 
+
     }
 
 }
 
 
 /* =====================================================
-   INITIAL STATE
+   INITIAL
 ===================================================== */
 
-updateGameSelection(0);
-
-
-/* =====================================================
-   PREVENT HORIZONTAL PAGE SHIFT
-===================================================== */
-
-document.addEventListener(
-    "touchmove",
-    event => {
-
-        const target =
-            event.target.closest(
-                ".game-carousel"
-            );
-
-
-        if (
-            !target &&
-            window.innerWidth <= 600
-        ) {
-
-            /*
-             * Tidak mencegah vertical scrolling.
-             * Hanya menjaga halaman tetap stabil.
-             */
-
-        }
-
-    },
-    {
-        passive: true
-    }
+updateGameSelection(
+    0
 );
 
 </script>
 
+
 </body>
+
 </html>
