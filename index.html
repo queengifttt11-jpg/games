@@ -1,0 +1,4392 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="
+        width=device-width,
+        initial-scale=1.0,
+        maximum-scale=1.0,
+        user-scalable=no
+    "
+>
+
+<title>Couple Pop</title>
+
+
+<!-- =====================================================
+     GOOGLE FONT
+===================================================== -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+>
+
+<link
+    href="
+    https://fonts.googleapis.com/css2?
+    family=Baloo+2:wght@500;600;700;800&
+    family=DM+Sans:wght@400;500;600;700
+    "
+    rel="stylesheet"
+>
+
+
+<style>
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+    --ink: #18192d;
+
+    --cream: #fffdf8;
+
+    --yellow: #ffd95a;
+
+    --yellow-light: #ffe98d;
+
+    --orange: #ffad4f;
+
+    --orange-dark: #ed8732;
+
+    --pink: #ffafd8;
+
+    --pink-dark: #e67eb4;
+
+    --blue: #acd8ff;
+
+    --blue-dark: #76b2e8;
+
+    --mint: #9bdfd5;
+
+    --mint-dark: #4da99e;
+
+    --purple: #c9b7f4;
+
+    --muted: #777889;
+
+    --white: #ffffff;
+
+    --shadow:
+        0 18px 40px
+        rgba(75,48,20,.13);
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+    -webkit-tap-highlight-color:
+        transparent;
+
+}
+
+
+html,
+body {
+
+    width: 100%;
+
+    height: 100%;
+
+}
+
+
+body {
+
+    overflow: hidden;
+
+    font-family:
+        "DM Sans",
+        sans-serif;
+
+    color:
+        var(--ink);
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffe56f 0%,
+            #ffc257 45%,
+            #ff984b 100%
+        );
+
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+
+    width: 100%;
+
+    height: 100vh;
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+}
+
+
+.phone {
+
+    position:
+        relative;
+
+    width: 100%;
+
+    height: 100%;
+
+    max-width:
+        430px;
+
+    overflow:
+        hidden;
+
+    background:
+        var(--cream);
+
+}
+
+
+@media (min-width: 600px) {
+
+    .phone {
+
+        height:
+            min(900px, 94vh);
+
+        border-radius:
+            40px;
+
+        box-shadow:
+            0 30px 80px
+            rgba(50,30,10,.22);
+
+    }
+
+}
+
+
+/* =========================================================
+   SCREEN
+========================================================= */
+
+.screen {
+
+    position:
+        absolute;
+
+    inset:
+        0;
+
+    overflow:
+        hidden;
+
+    opacity:
+        0;
+
+    visibility:
+        hidden;
+
+    transform:
+        translateX(25px);
+
+    transition:
+        opacity .3s ease,
+        transform .4s
+        cubic-bezier(
+            .22,
+            .8,
+            .22,
+            1
+        );
+
+    pointer-events:
+        none;
+
+}
+
+
+.screen.active {
+
+    opacity:
+        1;
+
+    visibility:
+        visible;
+
+    transform:
+        translateX(0);
+
+    pointer-events:
+        auto;
+
+}
+
+
+/* =========================================================
+   BUTTON
+========================================================= */
+
+button {
+
+    font-family:
+        inherit;
+
+    cursor:
+        pointer;
+
+}
+
+
+button:active {
+
+    transform:
+        scale(.96);
+
+}
+
+
+.btn {
+
+    width:
+        100%;
+
+    height:
+        58px;
+
+    border:
+        none;
+
+    border-radius:
+        18px;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+    font-size:
+        19px;
+
+    font-weight:
+        800;
+
+    transition:
+        .15s ease;
+
+}
+
+
+.btn-primary {
+
+    background:
+        var(--ink);
+
+    color:
+        white;
+
+    box-shadow:
+        0 6px 0
+        #080917;
+
+}
+
+
+.btn-orange {
+
+    background:
+        var(--orange);
+
+    color:
+        var(--ink);
+
+    box-shadow:
+        0 6px 0
+        var(--orange-dark);
+
+}
+
+
+.btn-mint {
+
+    background:
+        var(--mint-dark);
+
+    color:
+        white;
+
+    box-shadow:
+        0 6px 0
+        #37857d;
+
+}
+
+
+.btn:disabled {
+
+    opacity:
+        .45;
+
+    box-shadow:
+        none;
+
+    transform:
+        none;
+
+}
+
+
+/* =========================================================
+   TOP BAR
+========================================================= */
+
+.topbar {
+
+    height:
+        72px;
+
+    padding:
+        13px 18px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    position:
+        relative;
+
+    z-index:
+        20;
+
+}
+
+
+.icon-btn {
+
+    width:
+        45px;
+
+    height:
+        45px;
+
+    border:
+        none;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .9
+        );
+
+    color:
+        var(--ink);
+
+    font-size:
+        25px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    box-shadow:
+        0 5px 15px
+        rgba(40,30,20,.08);
+
+}
+
+
+.pill {
+
+    min-height:
+        40px;
+
+    padding:
+        0 14px;
+
+    border-radius:
+        100px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================================
+   WELCOME / PAGE PERTAMA
+========================================================= */
+
+#welcome {
+
+    background:
+        var(--cream);
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+}
+
+
+/*
+   CARD PAGE PERTAMA
+   Dibuat konsisten dengan halaman lain
+*/
+
+.welcome-content {
+
+    position:
+        relative;
+
+    width:
+        calc(100% - 32px);
+
+    max-width:
+        390px;
+
+    height:
+        calc(100% - 32px);
+
+    max-height:
+        700px;
+
+    margin:
+        16px;
+
+    padding:
+        34px 24px 28px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    text-align:
+        center;
+
+    background:
+        #ffffff;
+
+    border-radius:
+        30px;
+
+    box-shadow:
+        var(--shadow);
+
+    overflow:
+        hidden;
+
+}
+
+
+/* dekorasi lingkaran kuning */
+
+.welcome-content::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        210px;
+
+    height:
+        210px;
+
+    right:
+        -90px;
+
+    top:
+        -95px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            217,
+            90,
+            .25
+        );
+
+}
+
+
+/* dekorasi orange */
+
+.welcome-content::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        170px;
+
+    height:
+        170px;
+
+    left:
+        -75px;
+
+    bottom:
+        -80px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            173,
+            79,
+            .16
+        );
+
+}
+
+
+/* =========================================================
+   WELCOME ICON
+========================================================= */
+
+.welcome-logo {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    width:
+        86px;
+
+    height:
+        86px;
+
+    padding:
+        11px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff4bd,
+            #ffe28a
+        );
+
+    border:
+        4px solid
+        #ffffff;
+
+    border-radius:
+        26px;
+
+    box-shadow:
+        0 10px 25px
+        rgba(
+            255,
+            173,
+            79,
+            .22
+        );
+
+    margin-bottom:
+        20px;
+
+    animation:
+        floating 3s ease-in-out
+        infinite;
+
+}
+
+
+.welcome-logo img {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    object-fit:
+        contain;
+
+    display:
+        block;
+
+}
+
+
+/* =========================================================
+   FLOATING ICON
+========================================================= */
+
+@keyframes floating {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-2deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-7px)
+            rotate(2deg);
+
+    }
+
+}
+
+
+/* =========================================================
+   WELCOME TITLE
+========================================================= */
+
+.welcome-content h1 {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+    font-size:
+        clamp(
+            45px,
+            13vw,
+            58px
+        );
+
+    line-height:
+        .84;
+
+    letter-spacing:
+        -1.5px;
+
+}
+
+
+.welcome-content h1 span {
+
+    display:
+        block;
+
+    color:
+        var(--orange);
+
+}
+
+
+/* =========================================================
+   WELCOME DESCRIPTION
+========================================================= */
+
+.welcome-content p {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    max-width:
+        285px;
+
+    margin:
+        19px auto 25px;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.55;
+
+    color:
+        var(--muted);
+
+}
+
+
+/* =========================================================
+   WELCOME BUTTON
+========================================================= */
+
+.welcome-content .btn {
+
+    position:
+        relative;
+
+    z-index:
+        2;
+
+    width:
+        100%;
+
+    max-width:
+        300px;
+
+    height:
+        56px;
+
+    border-radius:
+        18px;
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+#home {
+
+    background:
+        var(--cream);
+
+}
+
+
+.home-body {
+
+    height:
+        calc(100% - 72px);
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+}
+
+
+.home-heading {
+
+    padding:
+        13px 23px 0;
+
+}
+
+
+.eyebrow {
+
+    display:
+        inline-flex;
+
+    padding:
+        7px 11px;
+
+    border-radius:
+        100px;
+
+    background:
+        #fff0c5;
+
+    color:
+        #b36b20;
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+    letter-spacing:
+        .4px;
+
+}
+
+
+.home-heading h1 {
+
+    margin-top:
+        11px;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+    font-size:
+        40px;
+
+    line-height:
+        .88;
+
+    letter-spacing:
+        -.8px;
+
+}
+
+
+.home-heading p {
+
+    margin-top:
+        10px;
+
+    color:
+        var(--muted);
+
+    font-size:
+        13px;
+
+}
+
+
+/* =========================================================
+   GAME AREA
+========================================================= */
+
+.game-area {
+
+    flex:
+        1;
+
+    min-height:
+        0;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        center;
+
+}
+
+
+/* =========================================================
+   CAROUSEL
+========================================================= */
+
+.game-carousel {
+
+    display:
+        flex;
+
+    gap:
+        13px;
+
+    overflow-x:
+        auto;
+
+    scroll-snap-type:
+        x mandatory;
+
+    scrollbar-width:
+        none;
+
+    padding:
+        18px 25px 15px;
+
+}
+
+
+.game-carousel::-webkit-scrollbar {
+
+    display:
+        none;
+
+}
+
+
+/* =========================================================
+   GAME CARD
+========================================================= */
+
+.game-card {
+
+    position:
+        relative;
+
+    flex:
+        0 0
+        min(
+            76vw,
+            300px
+        );
+
+    height:
+        min(
+            335px,
+            48vh
+        );
+
+    min-height:
+        300px;
+
+    border-radius:
+        29px;
+
+    overflow:
+        hidden;
+
+    scroll-snap-align:
+        center;
+
+    box-shadow:
+        var(--shadow);
+
+    transition:
+        transform .25s ease,
+        opacity .25s ease;
+
+}
+
+
+.game-card.mint {
+
+    background:
+        var(--mint);
+
+}
+
+
+.game-card.pink {
+
+    background:
+        var(--pink);
+
+}
+
+
+.game-card.blue {
+
+    background:
+        var(--blue);
+
+}
+
+
+.game-card.purple {
+
+    background:
+        var(--purple);
+
+}
+
+
+/* =========================================================
+   CARD DECOR
+========================================================= */
+
+.game-card::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        180px;
+
+    height:
+        180px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .15
+        );
+
+    right:
+        -65px;
+
+    top:
+        -65px;
+
+}
+
+
+.game-card::after {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    width:
+        125px;
+
+    height:
+        125px;
+
+    border-radius:
+        50%;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .12
+        );
+
+    left:
+        -55px;
+
+    bottom:
+        -50px;
+
+}
+
+
+.game-card-inner {
+
+    position:
+        relative;
+
+    z-index:
+        3;
+
+    height:
+        100%;
+
+    padding:
+        19px;
+
+}
+
+
+.game-badge {
+
+    display:
+        inline-flex;
+
+    padding:
+        6px 10px;
+
+    border-radius:
+        100px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .82
+        );
+
+    font-size:
+        9px;
+
+    font-weight:
+        800;
+
+}
+
+
+.game-card h2 {
+
+    margin-top:
+        12px;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+    font-size:
+        33px;
+
+    line-height:
+        .88;
+
+    letter-spacing:
+        -.6px;
+
+}
+
+
+.game-card p {
+
+    max-width:
+        190px;
+
+    margin-top:
+        9px;
+
+    font-size:
+        12px;
+
+    line-height:
+        1.4;
+
+    color:
+        rgba(
+            24,
+            25,
+            45,
+            .68
+        );
+
+}
+
+
+/* =========================================================
+   MASCOT
+========================================================= */
+
+.mascot {
+
+    position:
+        absolute;
+
+    width:
+        140px;
+
+    height:
+        140px;
+
+    right:
+        5px;
+
+    bottom:
+        2px;
+
+}
+
+
+.mascot-body {
+
+    position:
+        absolute;
+
+    width:
+        102px;
+
+    height:
+        82px;
+
+    left:
+        20px;
+
+    bottom:
+        0;
+
+    border:
+        4px solid
+        var(--ink);
+
+    border-radius:
+        55px 55px 32px 32px;
+
+    background:
+        white;
+
+}
+
+
+.mascot-head {
+
+    position:
+        absolute;
+
+    width:
+        77px;
+
+    height:
+        68px;
+
+    left:
+        32px;
+
+    top:
+        20px;
+
+    border:
+        4px solid
+        var(--ink);
+
+    border-radius:
+        50%;
+
+    background:
+        #f6d5c5;
+
+    z-index:
+        2;
+
+}
+
+
+.mascot-hair {
+
+    position:
+        absolute;
+
+    width:
+        89px;
+
+    height:
+        49px;
+
+    left:
+        26px;
+
+    top:
+        10px;
+
+    background:
+        #59366d;
+
+    border-radius:
+        50px 50px 25px 25px;
+
+    z-index:
+        4;
+
+}
+
+
+.mascot-eye {
+
+    position:
+        absolute;
+
+    width:
+        6px;
+
+    height:
+        8px;
+
+    top:
+        47px;
+
+    border-radius:
+        50%;
+
+    background:
+        var(--ink);
+
+    z-index:
+        6;
+
+}
+
+
+.mascot-eye.one {
+
+    left:
+        51px;
+
+}
+
+
+.mascot-eye.two {
+
+    left:
+        81px;
+
+}
+
+
+.mascot-mouth {
+
+    position:
+        absolute;
+
+    width:
+        15px;
+
+    height:
+        7px;
+
+    left:
+        61px;
+
+    top:
+        61px;
+
+    border-bottom:
+        3px solid
+        var(--ink);
+
+    border-radius:
+        0 0 20px 20px;
+
+    z-index:
+        6;
+
+}
+
+
+/* =========================================================
+   CAROUSEL DOT
+========================================================= */
+
+.carousel-footer {
+
+    display:
+        flex;
+
+    justify-content:
+        center;
+
+    gap:
+        5px;
+
+}
+
+
+.dot {
+
+    width:
+        6px;
+
+    height:
+        6px;
+
+    border-radius:
+        50%;
+
+    background:
+        #dedede;
+
+    transition:
+        .25s;
+
+}
+
+
+.dot.active {
+
+    width:
+        19px;
+
+    border-radius:
+        100px;
+
+    background:
+        var(--ink);
+
+}
+
+
+/* =========================================================
+   HOME CTA
+========================================================= */
+
+.home-cta {
+
+    padding:
+        12px 20px 21px;
+
+}
+
+
+.home-cta .btn {
+
+    height:
+        57px;
+
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+#quiz {
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffe46b,
+            #ffbd55 55%,
+            #ff9c4e
+        );
+
+}
+
+
+.quiz-top {
+
+    height:
+        70px;
+
+    padding:
+        12px 18px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+}
+
+
+.question-count {
+
+    font-size:
+        11px;
+
+    font-weight:
+        800;
+
+    color:
+        rgba(
+            24,
+            25,
+            45,
+            .58
+        );
+
+}
+
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.quiz-progress {
+
+    padding:
+        0 22px;
+
+}
+
+
+.progress-track {
+
+    height:
+        7px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .55
+        );
+
+    border-radius:
+        100px;
+
+    overflow:
+        hidden;
+
+}
+
+
+.progress-fill {
+
+    height:
+        100%;
+
+    width:
+        33%;
+
+    border-radius:
+        inherit;
+
+    background:
+        var(--ink);
+
+    transition:
+        width .4s ease;
+
+}
+
+
+/* =========================================================
+   QUESTION
+========================================================= */
+
+.question-area {
+
+    padding:
+        29px 22px 14px;
+
+}
+
+
+.question-area .eyebrow {
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .65
+        );
+
+    color:
+        #9a5a1c;
+
+}
+
+
+.question-area h1 {
+
+    margin-top:
+        12px;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+    font-size:
+        39px;
+
+    line-height:
+        .9;
+
+    letter-spacing:
+        -.7px;
+
+    max-width:
+        355px;
+
+}
+
+
+.question-area p {
+
+    margin-top:
+        10px;
+
+    font-size:
+        12px;
+
+    color:
+        rgba(
+            24,
+            25,
+            45,
+            .58
+        );
+
+}
+
+
+/* =========================================================
+   ANSWERS
+========================================================= */
+
+.answers {
+
+    padding:
+        6px 19px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        10px;
+
+}
+
+
+.answer {
+
+    width:
+        100%;
+
+    min-height:
+        62px;
+
+    border:
+        2px solid
+        rgba(
+            255,
+            255,
+            255,
+            .75
+        );
+
+    border-radius:
+        18px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .8
+        );
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        11px;
+
+    padding:
+        8px 11px;
+
+    text-align:
+        left;
+
+    transition:
+        .2s ease;
+
+}
+
+
+.answer:active {
+
+    transform:
+        scale(.98);
+
+}
+
+
+.answer.selected {
+
+    background:
+        var(--ink);
+
+    border-color:
+        var(--ink);
+
+    color:
+        white;
+
+}
+
+
+.answer-letter {
+
+    width:
+        40px;
+
+    height:
+        40px;
+
+    flex:
+        0 0 40px;
+
+    border-radius:
+        13px;
+
+    background:
+        white;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    color:
+        var(--ink);
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+    font-size:
+        18px;
+
+    font-weight:
+        800;
+
+}
+
+
+.answer-text {
+
+    font-size:
+        13px;
+
+    line-height:
+        1.25;
+
+    font-weight:
+        700;
+
+}
+
+
+/* =========================================================
+   QUIZ FOOTER
+========================================================= */
+
+.quiz-footer {
+
+    position:
+        absolute;
+
+    left:
+        19px;
+
+    right:
+        19px;
+
+    bottom:
+        18px;
+
+}
+
+
+.quiz-hint {
+
+    text-align:
+        center;
+
+    font-size:
+        10px;
+
+    margin-bottom:
+        8px;
+
+    color:
+        rgba(
+            24,
+            25,
+            45,
+            .48
+        );
+
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+#result {
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffbd50,
+            #ff914b
+        );
+
+}
+
+
+.result-content {
+
+    height:
+        100%;
+
+    padding:
+        78px 21px 21px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    align-items:
+        center;
+
+    text-align:
+        center;
+
+}
+
+
+.result-label {
+
+    padding:
+        7px 12px;
+
+    border-radius:
+        100px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .65
+        );
+
+    font-size:
+        10px;
+
+    font-weight:
+        800;
+
+}
+
+
+.result-title {
+
+    margin-top:
+        16px;
+
+    font-family:
+        "Baloo 2",
+        sans-serif;
+
+    font-size:
+        48px;
+
+    line-height:
+        .84;
+
+}
+
+
+.result-score {
+
+    margin-top:
+        14px;
+
+    font-size:
+        13px;
+
+    color:
+        rgba(
+            24,
+            25,
+            45,
+            .68
+        );
+
+}
+
+
+.result-illustration {
+
+    position:
+        relative;
+
+    width:
+        210px;
+
+    height:
+        200px;
+
+    margin:
+        22px auto 7px;
+
+}
+
+
+.result-card {
+
+    position:
+        absolute;
+
+    width:
+        115px;
+
+    height:
+        135px;
+
+    left:
+        48px;
+
+    top:
+        28px;
+
+    background:
+        var(--pink);
+
+    border:
+        5px solid
+        var(--ink);
+
+    border-radius:
+        18px;
+
+    transform:
+        rotate(6deg);
+
+}
+
+
+.result-heart {
+
+    position:
+        absolute;
+
+    left:
+        75px;
+
+    top:
+        75px;
+
+    font-size:
+        53px;
+
+    z-index:
+        3;
+
+}
+
+
+.result-bubble {
+
+    position:
+        absolute;
+
+    width:
+        58px;
+
+    height:
+        58px;
+
+    background:
+        white;
+
+    border:
+        4px solid
+        var(--ink);
+
+    border-radius:
+        17px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    font-size:
+        28px;
+
+}
+
+
+.result-bubble.one {
+
+    left:
+        4px;
+
+    top:
+        90px;
+
+    transform:
+        rotate(-10deg);
+
+}
+
+
+.result-bubble.two {
+
+    right:
+        2px;
+
+    top:
+        48px;
+
+    transform:
+        rotate(10deg);
+
+}
+
+
+.result-description {
+
+    max-width:
+        310px;
+
+    font-size:
+        13px;
+
+    line-height:
+        1.45;
+
+    color:
+        rgba(
+            24,
+            25,
+            45,
+            .65
+        );
+
+}
+
+
+.result-actions {
+
+    width:
+        100%;
+
+    margin-top:
+        auto;
+
+    display:
+        flex;
+
+    gap:
+        10px;
+
+}
+
+
+.result-actions .btn {
+
+    background:
+        white;
+
+    color:
+        var(--ink);
+
+    box-shadow:
+        0 5px 0
+        rgba(
+            50,
+            30,
+            10,
+            .13
+        );
+
+}
+
+
+.result-actions .btn.secondary {
+
+    background:
+        var(--pink);
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+
+    position:
+        absolute;
+
+    z-index:
+        100;
+
+    left:
+        50%;
+
+    bottom:
+        90px;
+
+    transform:
+        translate(
+            -50%,
+            20px
+        );
+
+    opacity:
+        0;
+
+    pointer-events:
+        none;
+
+    padding:
+        11px 17px;
+
+    border-radius:
+        100px;
+
+    background:
+        var(--ink);
+
+    color:
+        white;
+
+    font-size:
+        12px;
+
+    font-weight:
+        700;
+
+    white-space:
+        nowrap;
+
+    transition:
+        .3s ease;
+
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+.confetti {
+
+    position:
+        absolute;
+
+    width:
+        8px;
+
+    height:
+        12px;
+
+    top:
+        -20px;
+
+    border-radius:
+        3px;
+
+    z-index:
+        90;
+
+    animation:
+        fall var(--duration)
+        linear forwards;
+
+}
+
+
+@keyframes fall {
+
+    to {
+
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity:
+            0;
+
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE SMALL
+========================================================= */
+
+@media (max-width: 380px) {
+
+
+    .welcome-content {
+
+        width:
+            calc(100% - 24px);
+
+        height:
+            calc(100% - 24px);
+
+        margin:
+            12px;
+
+        padding:
+            28px 20px 24px;
+
+        border-radius:
+            27px;
+
+    }
+
+
+    .welcome-logo {
+
+        width:
+            76px;
+
+        height:
+            76px;
+
+        padding:
+            9px;
+
+        border-radius:
+            23px;
+
+        margin-bottom:
+            17px;
+
+    }
+
+
+    .welcome-content h1 {
+
+        font-size:
+            44px;
+
+    }
+
+
+    .welcome-content p {
+
+        max-width:
+            265px;
+
+        margin:
+            16px auto 21px;
+
+        font-size:
+            12px;
+
+    }
+
+
+    .welcome-content .btn {
+
+        height:
+            53px;
+
+        border-radius:
+            17px;
+
+    }
+
+
+    .home-heading h1 {
+
+        font-size:
+            36px;
+
+    }
+
+
+    .game-card {
+
+        flex-basis:
+            75vw;
+
+        height:
+            310px;
+
+    }
+
+
+    .game-card h2 {
+
+        font-size:
+            30px;
+
+    }
+
+
+    .question-area h1 {
+
+        font-size:
+            34px;
+
+    }
+
+
+    .answer {
+
+        min-height:
+            58px;
+
+    }
+
+
+    .answer-letter {
+
+        width:
+            37px;
+
+        height:
+            37px;
+
+        flex-basis:
+            37px;
+
+    }
+
+}
+
+
+/* =========================================================
+   SHORT SCREEN
+========================================================= */
+
+@media (max-height: 700px) {
+
+
+    .welcome-content {
+
+        padding:
+            22px 20px;
+
+    }
+
+
+    .welcome-logo {
+
+        width:
+            70px;
+
+        height:
+            70px;
+
+        margin-bottom:
+            14px;
+
+    }
+
+
+    .welcome-content h1 {
+
+        font-size:
+            42px;
+
+    }
+
+
+    .welcome-content p {
+
+        margin:
+            13px auto 17px;
+
+        font-size:
+            12px;
+
+    }
+
+
+    .welcome-content .btn {
+
+        height:
+            50px;
+
+    }
+
+
+    .home-heading {
+
+        padding-top:
+            5px;
+
+    }
+
+
+    .game-card {
+
+        height:
+            290px;
+
+        min-height:
+            290px;
+
+    }
+
+
+    .question-area {
+
+        padding-top:
+            20px;
+
+    }
+
+
+    .question-area h1 {
+
+        font-size:
+            34px;
+
+    }
+
+
+    .answer {
+
+        min-height:
+            54px;
+
+    }
+
+
+    .answer-letter {
+
+        width:
+            35px;
+
+        height:
+            35px;
+
+        flex-basis:
+            35px;
+
+    }
+
+
+    .result-illustration {
+
+        transform:
+            scale(.85);
+
+        margin:
+            3px auto -5px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+<div class="phone">
+
+
+<!-- =====================================================
+     WELCOME
+===================================================== -->
+
+<section
+    class="screen active"
+    id="welcome">
+
+
+    <div class="welcome-content">
+
+
+        <div class="welcome-logo">
+
+            <img
+                src="icon.webp"
+                alt="Couple Pop Icon"
+            >
+
+        </div>
+
+
+        <h1>
+
+            Couple
+
+            <span>
+                Pop
+            </span>
+
+        </h1>
+
+
+        <p>
+
+            Game kecil buat kalian
+            yang lagi LDR, lagi call,
+            atau cuma lagi gabut bareng.
+
+        </p>
+
+
+        <button
+            class="btn btn-primary"
+            onclick="openHome()">
+
+            Let's Play ✨
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<section
+    class="screen"
+    id="home">
+
+
+    <div class="topbar">
+
+
+        <button
+            class="icon-btn"
+            onclick="showScreen('welcome')">
+
+            ‹
+
+        </button>
+
+
+        <div
+            class="pill"
+            style="
+                background:#fff0d0;
+                color:#9a5a1c;
+            ">
+
+            💛
+
+            <span>
+                Couple Game
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="home-body">
+
+
+        <div class="home-heading">
+
+
+            <div class="eyebrow">
+
+                LET'S PLAY TOGETHER
+
+            </div>
+
+
+            <h1>
+
+                Pilih game<br>
+                kalian hari ini.
+
+            </h1>
+
+
+            <p>
+
+                Swipe card untuk lihat
+                game lainnya 👀
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="game-area">
+
+
+            <div
+                class="game-carousel"
+                id="gameCarousel">
+
+
+                <!-- CARD 1 -->
+
+                <article
+                    class="game-card mint"
+                    onclick="selectGame(0)">
+
+
+                    <div
+                        class="game-card-inner">
+
+
+                        <span
+                            class="game-badge">
+
+                            FAVORITE
+
+                        </span>
+
+
+                        <h2>
+
+                            Couple<br>
+                            Quiz
+
+                        </h2>
+
+
+                        <p>
+
+                            Seberapa kenal kamu
+                            sama pasanganmu?
+
+                        </p>
+
+
+                        <div
+                            class="mascot">
+
+
+                            <div
+                                class="mascot-hair">
+                            </div>
+
+
+                            <div
+                                class="mascot-head">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye one">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye two">
+                            </div>
+
+
+                            <div
+                                class="mascot-mouth">
+                            </div>
+
+
+                            <div
+                                class="mascot-body">
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- CARD 2 -->
+
+                <article
+                    class="game-card pink"
+                    onclick="selectGame(1)">
+
+
+                    <div
+                        class="game-card-inner">
+
+
+                        <span
+                            class="game-badge">
+
+                            QUICK GAME
+
+                        </span>
+
+
+                        <h2>
+
+                            This<br>
+                            or That
+
+                        </h2>
+
+
+                        <p>
+
+                            Pilih yang paling
+                            kamu banget. No debat 😭
+
+                        </p>
+
+
+                        <div
+                            class="mascot">
+
+
+                            <div
+                                class="mascot-hair"
+                                style="
+                                background:#315a83;
+                                ">
+                            </div>
+
+
+                            <div
+                                class="mascot-head">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye one">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye two">
+                            </div>
+
+
+                            <div
+                                class="mascot-mouth">
+                            </div>
+
+
+                            <div
+                                class="mascot-body"
+                                style="
+                                background:#acd8ff;
+                                ">
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- CARD 3 -->
+
+                <article
+                    class="game-card blue"
+                    onclick="selectGame(2)">
+
+
+                    <div
+                        class="game-card-inner">
+
+
+                        <span
+                            class="game-badge">
+
+                            FUN GAME
+
+                        </span>
+
+
+                        <h2>
+
+                            Who<br>
+                            Is More?
+
+                        </h2>
+
+
+                        <p>
+
+                            Tebak siapa yang
+                            paling sering begitu 👀
+
+                        </p>
+
+
+                        <div
+                            class="mascot">
+
+
+                            <div
+                                class="mascot-hair"
+                                style="
+                                background:#754b2d;
+                                ">
+                            </div>
+
+
+                            <div
+                                class="mascot-head">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye one">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye two">
+                            </div>
+
+
+                            <div
+                                class="mascot-mouth">
+                            </div>
+
+
+                            <div
+                                class="mascot-body"
+                                style="
+                                background:#ffe58c;
+                                ">
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                </article>
+
+
+
+                <!-- CARD 4 -->
+
+                <article
+                    class="game-card purple"
+                    onclick="selectGame(3)">
+
+
+                    <div
+                        class="game-card-inner">
+
+
+                        <span
+                            class="game-badge">
+
+                            RANDOM
+
+                        </span>
+
+
+                        <h2>
+
+                            Truth<br>
+                            or Dare
+
+                        </h2>
+
+
+                        <p>
+
+                            Sedikit jujur,
+                            sedikit nekat 😭
+
+                        </p>
+
+
+                        <div
+                            class="mascot">
+
+
+                            <div
+                                class="mascot-hair"
+                                style="
+                                background:#3c355e;
+                                ">
+                            </div>
+
+
+                            <div
+                                class="mascot-head">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye one">
+                            </div>
+
+
+                            <div
+                                class="mascot-eye two">
+                            </div>
+
+
+                            <div
+                                class="mascot-mouth">
+                            </div>
+
+
+                            <div
+                                class="mascot-body"
+                                style="
+                                background:#f8b7dc;
+                                ">
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+
+
+            <div
+                class="carousel-footer"
+                id="carouselDots">
+
+
+                <span
+                    class="dot active">
+                </span>
+
+
+                <span
+                    class="dot">
+                </span>
+
+
+                <span
+                    class="dot">
+                </span>
+
+
+                <span
+                    class="dot">
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="home-cta">
+
+
+            <button
+                class="btn btn-primary"
+                id="playSelected"
+                onclick="startSelectedGame()">
+
+                Play Couple Quiz
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUIZ
+===================================================== -->
+
+<section
+    class="screen"
+    id="quiz">
+
+
+    <div class="quiz-top">
+
+
+        <button
+            class="icon-btn"
+            onclick="showScreen('home')">
+
+            ‹
+
+        </button>
+
+
+        <div
+            class="question-count"
+            id="questionCount">
+
+            QUESTION 01 / 03
+
+        </div>
+
+
+        <div
+            class="pill"
+            style="
+                background:white;
+                color:#4b4d60;
+            ">
+
+            ⭐
+
+            <span id="score">
+
+                0
+
+            </span>
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="quiz-progress">
+
+
+        <div class="progress-track">
+
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <div class="question-area">
+
+
+        <div class="eyebrow">
+
+            COUPLE QUIZ
+
+        </div>
+
+
+        <h1 id="questionText">
+
+            Apa makanan kesukaanku?
+
+        </h1>
+
+
+        <p>
+
+            Jawab sesuai yang kamu
+            tahu tentang pasanganmu 👀
+
+        </p>
+
+
+    </div>
+
+
+
+    <div
+        class="answers"
+        id="answers">
+    </div>
+
+
+
+    <div class="quiz-footer">
+
+
+        <div class="quiz-hint">
+
+            Pilih satu jawaban 👇
+
+        </div>
+
+
+        <button
+            class="btn btn-mint"
+            id="nextButton"
+            onclick="nextQuestion()"
+            disabled>
+
+            Pilih Jawaban
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<section
+    class="screen"
+    id="result">
+
+
+    <button
+        class="icon-btn"
+        style="
+            position:absolute;
+            top:18px;
+            right:18px;
+            z-index:20;
+        "
+        onclick="showScreen('home')">
+
+        ×
+
+    </button>
+
+
+
+    <div class="result-content">
+
+
+        <div class="result-label">
+
+            QUIZ COMPLETE ✨
+
+        </div>
+
+
+        <h1 class="result-title">
+
+            YAY!<br>
+            Kalian selesai!
+
+        </h1>
+
+
+        <div class="result-score">
+
+            Score kamu:
+
+            <strong id="finalScore">
+
+                0
+
+            </strong>
+
+            / 30
+
+        </div>
+
+
+
+        <div
+            class="result-illustration">
+
+
+            <div
+                class="result-card">
+            </div>
+
+
+            <div
+                class="result-heart">
+
+                💗
+
+            </div>
+
+
+            <div
+                class="result-bubble one">
+
+                ✨
+
+            </div>
+
+
+            <div
+                class="result-bubble two">
+
+                🥳
+
+            </div>
+
+
+        </div>
+
+
+
+        <p class="result-description">
+
+            Yang penting bukan siapa yang
+            paling benar. Yang penting kalian
+            seru-seruan bareng. 💛
+
+        </p>
+
+
+
+        <div
+            class="result-actions">
+
+
+            <button
+                class="btn"
+                onclick="restartGame()">
+
+                Main Lagi
+
+            </button>
+
+
+            <button
+                class="btn secondary"
+                onclick="shareGame()">
+
+                Share
+
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<div
+    class="toast"
+    id="toast">
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* =========================================================
+   GAME DATA
+========================================================= */
+
+const games = [
+
+
+    /* =====================================================
+       COUPLE QUIZ
+    ===================================================== */
+
+    {
+
+        title:
+            "Play Couple Quiz",
+
+        questions: [
+
+            {
+
+                question:
+                    "Kalau lagi lapar, aku paling mungkin pilih...",
+
+                answers: [
+
+                    "🍜 Mie ayam",
+
+                    "🍳 Nasi goreng",
+
+                    "🍕 Pizza"
+
+                ],
+
+                correct:
+                    1
+
+            },
+
+
+            {
+
+                question:
+                    "Kalau aku lagi bad mood, biasanya aku lebih butuh...",
+
+                answers: [
+
+                    "💬 Diajak ngobrol",
+
+                    "🫠 Dikasih waktu sendiri",
+
+                    "🍟 Diajak makan"
+
+                ],
+
+                correct:
+                    0
+
+            },
+
+
+            {
+
+                question:
+                    "Kalau kita lagi LDR dan aku tiba-tiba bilang 'kangen'...",
+
+                answers: [
+
+                    "Langsung call 📞",
+
+                    "Balas 'sabar ya' 😭",
+
+                    "Kirim foto random 🤳"
+
+                ],
+
+                correct:
+                    0
+
+            }
+
+        ]
+
+    },
+
+
+    /* =====================================================
+       THIS OR THAT
+    ===================================================== */
+
+    {
+
+        title:
+            "Play This or That",
+
+        questions: [
+
+            {
+
+                question:
+                    "Kalau punya waktu buat call, kamu pilih...",
+
+                answers: [
+
+                    "🌙 Malam sampai ketiduran",
+
+                    "☀️ Siang sambil santai",
+
+                    "⏰ Bebas, yang penting call"
+
+                ],
+
+                correct:
+                    0
+
+            },
+
+
+            {
+
+                question:
+                    "Kalau bisa ketemu sekarang, kamu lebih pilih...",
+
+                answers: [
+
+                    "🍿 Movie date",
+
+                    "🍜 Cari makanan",
+
+                    "🚗 Jalan tanpa tujuan"
+
+                ],
+
+                correct:
+                    1
+
+            },
+
+
+            {
+
+                question:
+                    "Kalau lagi LDR, kamu lebih suka...",
+
+                answers: [
+
+                    "💬 Chat panjang",
+
+                    "📞 Voice call",
+
+                    "📹 Video call"
+
+                ],
+
+                correct:
+                    2
+
+            }
+
+        ]
+
+    },
+
+
+    /* =====================================================
+       WHO IS MORE
+    ===================================================== */
+
+    {
+
+        title:
+            "Play Who Is More?",
+
+        questions: [
+
+            {
+
+                question:
+                    "Siapa yang lebih gampang bilang 'aku kangen'?",
+
+                answers: [
+
+                    "🙋 Aku",
+
+                    "🙋‍♂️ Kamu",
+
+                    "😭 Dua-duanya"
+
+                ],
+
+                correct:
+                    2
+
+            },
+
+
+            {
+
+                question:
+                    "Siapa yang lebih sering ketiduran pas call?",
+
+                answers: [
+
+                    "😴 Aku",
+
+                    "😴 Kamu",
+
+                    "💀 Dua-duanya"
+
+                ],
+
+                correct:
+                    1
+
+            },
+
+
+            {
+
+                question:
+                    "Siapa yang lebih susah bilang 'aku salah'?",
+
+                answers: [
+
+                    "😌 Aku",
+
+                    "😌 Kamu",
+
+                    "🫠 Sama-sama gengsi"
+
+                ],
+
+                correct:
+                    2
+
+            }
+
+        ]
+
+    },
+
+
+    /* =====================================================
+       TRUTH OR DARE
+    ===================================================== */
+
+    {
+
+        title:
+            "Play Truth or Dare",
+
+        questions: [
+
+            {
+
+                question:
+                    "Kalau disuruh confess sesuatu sekarang, kamu bakal...",
+
+                answers: [
+
+                    "😳 Langsung bilang",
+
+                    "🫣 Malu dulu",
+
+                    "🤐 Nggak jadi"
+
+                ],
+
+                correct:
+                    1
+
+            },
+
+
+            {
+
+                question:
+                    "Pernah pura-pura nggak kangen padahal kangen banget?",
+
+                answers: [
+
+                    "😭 Pernah",
+
+                    "🤥 Sering",
+
+                    "😇 Nggak pernah"
+
+                ],
+
+                correct:
+                    0
+
+            },
+
+
+            {
+
+                question:
+                    "Kalau sekarang tiba-tiba bisa teleport ke pasangan...",
+
+                answers: [
+
+                    "🏃 Langsung datang",
+
+                    "🫂 Peluk dulu",
+
+                    "🍜 Cari makan dulu"
+
+                ],
+
+                correct:
+                    1
+
+            }
+
+        ]
+
+    }
+
+];
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let selectedGame =
+    0;
+
+let currentQuestion =
+    0;
+
+let score =
+    0;
+
+let selectedAnswer =
+    null;
+
+
+/* =========================================================
+   SCREEN
+========================================================= */
+
+function showScreen(id) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(screen => {
+
+            screen.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    const target =
+        document.getElementById(id);
+
+
+    if (!target)
+        return;
+
+
+    requestAnimationFrame(() => {
+
+        target.classList.add(
+            "active"
+        );
+
+    });
+
+}
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+function openHome() {
+
+    showScreen("home");
+
+}
+
+
+/* =========================================================
+   SELECT GAME
+========================================================= */
+
+function selectGame(index) {
+
+    selectedGame =
+        index;
+
+
+    document
+        .querySelectorAll(".dot")
+        .forEach(
+            (dot, i) => {
+
+                dot.classList.toggle(
+                    "active",
+                    i === index
+                );
+
+            }
+        );
+
+
+    document
+        .querySelectorAll(".game-card")
+        .forEach(
+            (card, i) => {
+
+                if (
+                    i === index
+                ) {
+
+                    card.style.opacity =
+                        "1";
+
+                    card.style.transform =
+                        "scale(1)";
+
+                }
+
+                else {
+
+                    card.style.opacity =
+                        ".72";
+
+                    card.style.transform =
+                        "scale(.96)";
+
+                }
+
+            }
+        );
+
+
+    document.getElementById(
+        "playSelected"
+    ).textContent =
+        games[index].title;
+
+}
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+function startSelectedGame() {
+
+    currentQuestion =
+        0;
+
+    score =
+        0;
+
+    selectedAnswer =
+        null;
+
+
+    document.getElementById(
+        "score"
+    ).textContent =
+        score;
+
+
+    renderQuestion();
+
+
+    showScreen(
+        "quiz"
+    );
+
+}
+
+
+/* =========================================================
+   RENDER QUESTION
+========================================================= */
+
+function renderQuestion() {
+
+    const game =
+        games[selectedGame];
+
+
+    const question =
+        game.questions[
+            currentQuestion
+        ];
+
+
+    document.getElementById(
+        "questionCount"
+    ).textContent =
+
+        `QUESTION ${
+            String(
+                currentQuestion + 1
+            ).padStart(2,"0")
+        } / ${
+            String(
+                game.questions.length
+            ).padStart(2,"0")
+        }`;
+
+
+    document.getElementById(
+        "questionText"
+    ).textContent =
+        question.question;
+
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+
+        `${
+            (
+                (
+                    currentQuestion + 1
+                )
+                /
+                game.questions.length
+            )
+            * 100
+        }%`;
+
+
+    const answers =
+        document.getElementById(
+            "answers"
+        );
+
+
+    answers.innerHTML =
+        "";
+
+
+    selectedAnswer =
+        null;
+
+
+    const nextButton =
+        document.getElementById(
+            "nextButton"
+        );
+
+
+    nextButton.disabled =
+        true;
+
+
+    nextButton.textContent =
+        "Pilih Jawaban";
+
+
+    question.answers.forEach(
+        (answer, index) => {
+
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "answer";
+
+
+            button.innerHTML = `
+
+                <span
+                    class="answer-letter">
+
+                    ${String.fromCharCode(
+                        65 + index
+                    )}
+
+                </span>
+
+                <span
+                    class="answer-text">
+
+                    ${answer}
+
+                </span>
+
+            `;
+
+
+            button.onclick =
+                function() {
+
+                    chooseAnswer(
+                        index,
+                        button
+                    );
+
+                };
+
+
+            answers.appendChild(
+                button
+            );
+
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   CHOOSE ANSWER
+========================================================= */
+
+function chooseAnswer(
+    index,
+    element
+) {
+
+
+    document
+        .querySelectorAll(".answer")
+        .forEach(
+            answer => {
+
+                answer.classList.remove(
+                    "selected"
+                );
+
+            }
+        );
+
+
+    element.classList.add(
+        "selected"
+    );
+
+
+    selectedAnswer =
+        index;
+
+
+    const nextButton =
+        document.getElementById(
+            "nextButton"
+        );
+
+
+    nextButton.disabled =
+        false;
+
+
+    const lastQuestion =
+
+        currentQuestion ===
+        games[selectedGame]
+            .questions.length - 1;
+
+
+    nextButton.textContent =
+
+        lastQuestion
+
+            ? "Lihat Hasil ✨"
+
+            : "Lanjut →";
+
+}
+
+
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
+
+function nextQuestion() {
+
+
+    if (
+        selectedAnswer === null
+    ) {
+
+        showToast(
+            "Pilih jawaban dulu ya 👀"
+        );
+
+        return;
+
+    }
+
+
+    const current =
+        games[selectedGame]
+            .questions[
+                currentQuestion
+            ];
+
+
+    if (
+        selectedAnswer ===
+        current.correct
+    ) {
+
+        score +=
+            10;
+
+
+        document.getElementById(
+            "score"
+        ).textContent =
+            score;
+
+    }
+
+
+    if (
+        currentQuestion <
+        games[selectedGame]
+            .questions.length - 1
+    ) {
+
+        currentQuestion++;
+
+        renderQuestion();
+
+    }
+
+    else {
+
+        document.getElementById(
+            "finalScore"
+        ).textContent =
+            score;
+
+        createConfetti();
+
+        showScreen(
+            "result"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   RESTART
+========================================================= */
+
+function restartGame() {
+
+    startSelectedGame();
+
+}
+
+
+/* =========================================================
+   SHARE
+========================================================= */
+
+function shareGame() {
+
+    if (
+        navigator.share
+    ) {
+
+        navigator.share({
+
+            title:
+                "Couple Pop 💛",
+
+            text:
+                "Yuk main Couple Pop bareng aku 😭💛"
+
+        });
+
+    }
+
+    else {
+
+        showToast(
+            "Game siap dibagikan 💛"
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+let toastTimeout;
+
+
+function showToast(
+    message
+) {
+
+
+    const toast =
+        document.getElementById(
+            "toast"
+        );
+
+
+    toast.textContent =
+        message;
+
+
+    toast.style.opacity =
+        "1";
+
+
+    toast.style.transform =
+        "translate(-50%,0)";
+
+
+    clearTimeout(
+        toastTimeout
+    );
+
+
+    toastTimeout =
+        setTimeout(
+            () => {
+
+                toast.style.opacity =
+                    "0";
+
+                toast.style.transform =
+                    "translate(-50%,20px)";
+
+            },
+            1800
+        );
+
+}
+
+
+/* =========================================================
+   CONFETTI
+========================================================= */
+
+function createConfetti() {
+
+
+    const phone =
+        document.querySelector(
+            ".phone"
+        );
+
+
+    const colors = [
+
+        "#ffafd8",
+
+        "#acd8ff",
+
+        "#ffe46b",
+
+        "#9bdfd5",
+
+        "#c9b7f4",
+
+        "#ffffff"
+
+    ];
+
+
+    for (
+        let i = 0;
+        i < 40;
+        i++
+    ) {
+
+
+        const piece =
+            document.createElement(
+                "span"
+            );
+
+
+        piece.className =
+            "confetti";
+
+
+        piece.style.left =
+            Math.random() *
+            100 +
+            "%";
+
+
+        piece.style.background =
+            colors[
+                Math.floor(
+                    Math.random()
+                    *
+                    colors.length
+                )
+            ];
+
+
+        piece.style.setProperty(
+            "--duration",
+
+            (
+                2 +
+                Math.random() * 2
+            )
+            +
+            "s"
+
+        );
+
+
+        piece.style.animationDelay =
+            (
+                Math.random() * .7
+            )
+            +
+            "s";
+
+
+        phone.appendChild(
+            piece
+        );
+
+
+        setTimeout(
+            () => {
+
+                piece.remove();
+
+            },
+            4000
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   CAROUSEL
+========================================================= */
+
+const carousel =
+    document.getElementById(
+        "gameCarousel"
+    );
+
+
+carousel.addEventListener(
+    "scroll",
+    () => {
+
+
+        const cards =
+            document.querySelectorAll(
+                ".game-card"
+            );
+
+
+        const center =
+            carousel.scrollLeft
+            +
+            carousel.clientWidth / 2;
+
+
+        let closest =
+            0;
+
+
+        let distance =
+            Infinity;
+
+
+        cards.forEach(
+            (card, index) => {
+
+
+                const cardCenter =
+                    card.offsetLeft
+                    +
+                    card.offsetWidth / 2;
+
+
+                const currentDistance =
+                    Math.abs(
+                        center -
+                        cardCenter
+                    );
+
+
+                if (
+                    currentDistance <
+                    distance
+                ) {
+
+                    distance =
+                        currentDistance;
+
+                    closest =
+                        index;
+
+                }
+
+            }
+        );
+
+
+        selectGame(
+            closest
+        );
+
+
+    }
+);
+
+
+/* =========================================================
+   INITIAL
+========================================================= */
+
+selectGame(0);
+
+</script>
+
+</body>
+
+</html>
